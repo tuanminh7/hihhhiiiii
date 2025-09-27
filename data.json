@@ -1,0 +1,586 @@
+{
+  "procedures": [
+    {
+      "title": "Đăng ký, cấp Giấy chứng nhận lần đầu (Làm sổ lần đầu)",
+      "description": "− Thủ tục này áp dụng khi:\n− Thửa đất, tài sản gắn liền với đất chưa từng được cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất.\n− Người dân/hộ gia đình/cá nhân/cộng đồng dân cư, người gốc Việt Nam định cư ở nước ngoài có nhu cầu đăng ký và được cấp Giấy chứng nhận lần đầu.\n− Cơ quan thực hiện: UBND cấp Xã/Phường.",
+      "steps": [
+        {
+          "text": " Chuẩn bị hồ sơ\n(1) Đơn đăng ký đất đai, tài sản gắn liền với đất. Có thể tải mẫu tại:\nMẫu đơn đăng ký, cấp Giấy chứng nhận lần đầu\n(2) Mảnh trích đo bản đồ địa chính thửa đất (nếu có).\n(3) Các giấy tờ chứng minh quyền sử dụng đất, quyền sở hữu tài sản (nếu có)."
+        },
+        {
+          "text": " Truy cập Cổng Dịch vụ công Quốc gia: Cổng Dịch vụ công Quốc gia"
+        },
+        {
+          "text": " Nếu đang thực hiện trên máy tính\no Nhấn nút “Đăng nhập” (góc trên cùng bên phải).",
+          "image": "dang_nhap_chinh_web.png"
+        },
+        {
+          "text": "Chọn hình thức: “Đăng nhập vào Tài khoản Định danh điện tử cấp bởi Bộ Công an dành cho Công dân”.",
+          "image": "dang_nhap_dinh_danh.png"
+        },
+        {
+          "text": "Đăng nhập VNeID có 2 cách:\nCách 1: Đăng nhập tài khoản VNeID trực tiếp ngay trên máy tính\n▪ Nhập thông tin tài khoản\n▪ Nhấn “Đăng nhập”\n▪ Nhập mã xác nhận. Nhận mã được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã về qua ứng dụng VNeID.\n▪ Cách 2: Gửi mã về qua tin nhắn SMS trên điện thoại.",
+          "image": "xac_nhan_otp_may_tinh.png"
+        },
+        {
+          "text": "Cách 2: Mở ứng dụng VNeID trên điện thoại, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+          "image": "dang_nhap_vneid"
+        },
+        {
+          "text": "Sử dụng điện thoại quét mã QR trên màn hình máy tính:\n▪ Nhấn vào biểu tượng quét QR trong ứng dụng.",
+          "image": "cach_quet_qr_bang_dt.png"
+        },
+        {
+          "text": "Đưa điện thoại quét mã QR trên màn hình.",
+          "image": "qr_dang_nhap.png"
+        },
+        {
+          "text": "Nhập mã passcode trên ứng dụng VNeID.\nLúc này, màn hình máy tính tự động đăng nhập thành công."
+        },
+        {
+          "text": " Nếu đang thực hiện trên điện thoại\no Nhấn vào thanh Menu (3 gạch) góc trên cùng bên phải và chọn “Đăng nhập”.",
+          "image": "dang_nhap_vneid_web.png"
+        },
+        {
+          "text": "Đăng nhập tài khoản VNeID bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+          "image": "dang_nhap_vneid_bang_dt.jpg"
+        },
+        {
+          "text": "Nhập mã xác nhận được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã xác nhận qua ứng dụng VNeID.\n▪ Mở ứng dụng, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.\n▪ Nhập mã xác nhận đang hiện ra.\n▪ Cách 2: Gửi mã xác nhận qua sim điện thoại\n▪ Chọn “SMS Gửi mã xác nhận về số điện thoại”\n▪ Kiểm tra mã ở Tin nhắn.",
+          "image": "xac_nhan_otp.jpg"
+        },
+        {
+          "text": " Tìm thủ tục cần thực hiện\no Nhấn vào ô tìm kiếm để nhập từ khóa:\no Cách 1: Nhập mã thủ tục 1.013978.\no Cách 2: Nhập tên thủ tục: Đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất lần đầu đối với hộ gia đình, cá nhân, cộng đồng dân cư, người gốc Việt Nam định cư ở nước ngoài.\n▪ Nhấn vào biểu tượng kính lúp hoặc Enter.\n▪ Chọn thủ tục hiện ra trên màn hình.",
+          "image": "tu_khoa_cap_so_moi.png"
+        },
+        {
+          "text": " Chọn cơ quan thực hiện\no Chọn Tỉnh/Thành phố: Thành phố Đà Nẵng.\no Chọn Phường/Xã nơi bạn sinh sống. Ngoài ra, có thể nhập tên Phường/Xã để lọc nhanh.\no Nhấn “Đồng ý”."
+        },
+        {
+          "text": " Kiểm tra lại thông tin về thủ tục và cơ quan thực hiện. Sau đó, chọn “Nộp trực tuyến” để tiến hành nộp hồ sơ trực tuyến."
+        },
+        {
+          "text": " Nhấn “Đồng ý” để xác nhận"
+        },
+        {
+          "text": " Nhập thông tin người nộp\no Nếu chủ hồ sơ đồng thời là người nộp hồ sơ thì chọn vào ô “Chủ hồ sơ cũng là người nộp hồ sơ”.\no Nếu người nộp hồ sơ là người nộp thay cho chủ hồ sơ thì nhập đầy đủ thông tin của chủ hồ sơ trừ mục “Họ và tên người nộp sơ”.",
+          "image": "thong_tin_nguoi_nop.png"
+        },
+        {
+          "text": "Hoàn thiện các thông tin liên quan đến chủ hồ sơ, những mục có (*) là những mục bắt buộc phải nhập thông tin:\n▪ Họ và tên chủ hồ sơ*.\n▪ Họ và tên người nộp hồ sơ*.\n▪ Số điện thoại*.\n▪ CMND/CCCD/MST/Mã định danh*.\n▪ Nội dung yêu cầu giải quyết*.\n▪ Quốc gia*; Tỉnh/TP*; Phường/Xã*.\n▪ Địa chỉ chi tiết* (Nhập địa chỉ trên CMND/CCCD/Căn cước).\no Nhấn “Tiếp tục”."
+        },
+        {
+          "text": " Tải các hồ sơ đã chuẩn bị\no Tích chọn vào ô vuông phía trước tên của những tài liệu mà bạn có.\no Nếu sử dụng máy tính: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin” để tải lên hồ sơ tương ứng.\no Nếu sử dụng điện thoại: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin”. Sau đó chụp giấy tờ. Đối với mỗi tài liệu, có thể chụp nhiều trang, mỗi trang chụp 1 lần và lặp lại đến khi đầy đủ tài liệu.\no Nhấn “Tiếp tục”.",
+          "image": "tai_ho_so.png"
+        },
+        {
+          "text": " Chọn “Hình thức nhận kết quả”\no Chọn “Nhận trực tiếp” để nhận kết quả tại cơ quan làm việc.\no Chọn “VNPOST” để nhận kết quả tại nhà qua đường bưu điện."
+        },
+        {
+          "text": " Chọn hình thức thanh toán\no Chọn “Trực tiếp” để nộp lệ phí tại cơ quan vào ngày nhận kết quả.\no Chọn “Thanh toán trực tuyến” để thực hiện chuyển khoản qua tài khoản ngân hàng hiển thị trên màn hình.\n▪ Chọn “Tôi chắc chắn rằng các thông tin khai báo trên là đúng sự thật và đồng ý chịu trách nhiệm trước pháp luật về lời khai trên.”\n▪ Nhập mã xác nhận",
+          "image": "thanh_toan_truc_tuyen.png"
+        },
+        {
+          "text": " Chọn “Nộp hồ sơ”\no Hệ thống sẽ hiển thị thông tin quá trình xử lý hồ sơ.\no Có thể kiểm tra chi tiết trên ứng dụng VNeID → mục Thông báo → Hệ thống.",
+          "image": "xem_ho_so.png"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "title": "Cấp đổi Giấy chứng nhận cho người đã có sổ cũ",
+      "description": "− Thủ tục cấp đổi áp dụng khi: Người dân vẫn còn sổ cũ nhưng muốn đổi sang sổ mới, do:\no Giấy chứng nhận (sổ) cũ bị rách, nhòe, ố, hư hỏng.\no Có thay đổi về thông tin thửa đất (ví dụ: dồn điền, đổi thửa).\no Người dân có nhu cầu đổi sang mẫu sổ hồng mới.\n− Người yêu cầu đăng ký nộp hồ sơ đến một trong các địa điểm trên địa bàn cấp tỉnh sau đây: Trung tâm Phục vụ hành chính công hoặc Văn phòng đăng ký đất đai hoặc Chi nhánh Văn phòng đăng ký đất đai.",
+      "steps": [
+        {
+          "text": " Chuẩn bị hồ sơ\n(1) Đơn đăng ký biến động đất đai (Mẫu số 18/NĐ 151/2025:\no Trường hợp hộ gia đình yêu cầu ghi đầy đủ tên thành viên có chung quyền sử dụng đất thì trong đơn cần thể hiện rõ thông tin tất cả thành viên.\no Có thể tải mẫu tại: Mẫu đơn cấp đổi Giấy chứng nhận\n(2) Bản gốc Giấy chứng nhận đã cấp.\n(3) Mảnh trích đo bản đồ địa chính thửa đất.\no Trường hợp 1: Ranh giới thửa đất không thay đổi. Người dân cần bản trích đo xác nhận lại kích thước, diện tích.\no Trường hợp 2: Ranh giới thửa đất thay đổi (kích thước, diện tích, số hiệu thửa đất). Người dân cần bản trích đo mới do cơ quan đo đạc lập."
+        },
+        {
+          "text": " Truy cập Cổng Dịch vụ công Quốc gia: Cổng Dịch vụ công Quốc gia"
+        },
+        {
+          "text": " Nếu đang thực hiện trên máy tính\no Nhấn nút “Đăng nhập” (góc trên cùng bên phải).",
+          "image": "dang_nhap_chinh_web.png"
+        },
+        {
+          "text": "Chọn hình thức: “Đăng nhập vào Tài khoản Định danh điện tử cấp bởi Bộ Công an dành cho Công dân”.",
+          "image": "dang_nhap_dinh_danh.png"
+        },
+        {
+          "text": "Đăng nhập VNeID có 2 cách:\n▪ Cách 1: Đăng nhập tài khoản VNeID trực tiếp ngay trên máy tính\n▪ Nhập thông tin tài khoản\n▪ Nhấn “Đăng nhập”\n▪ Nhập mã xác nhận. Nhận mã được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã về qua ứng dụng VNeID.\n▪ Cách 2: Gửi mã về qua tin nhắn SMS trên điện thoại.",
+          "image": "xac_nhan_otp_may_tinh.png"
+        },
+        {
+          "text": "Cách 2: Mở ứng dụng VNeID trên điện thoại, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+          "image": "dang_nhap_vneid"
+        },
+        {
+          "text": "Sử dụng điện thoại quét mã QR trên màn hình máy tính:\n▪ Nhấn vào biểu tượng quét QR trong ứng dụng.",
+          "image": "cach_quet_qr_bang_dt.png"
+        },
+        {
+          "text": "Đưa điện thoại quét mã QR trên màn hình.",
+          "image": "qr_dang_nhap.png"
+        },
+        {
+          "text": "Nhập mã passcode trên ứng dụng VNeID.\nLúc này, màn hình máy tính tự động đăng nhập thành công."
+        },
+        {
+          "text": " Nếu đang thực hiện trên điện thoại\no Nhấn vào thanh Menu (3 gạch) góc trên cùng bên phải và chọn “Đăng nhập”.",
+          "image": "dang_nhap_vneid_web.png"
+        },
+        {
+          "text": "Đăng nhập tài khoản VNeID bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+          "image": "dang_nhap_vneid_bang_dt.jpg"
+        },
+        {
+          "text": "Nhập mã xác nhận được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã xác nhận qua ứng dụng VNeID.\n▪ Mở ứng dụng, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.\n▪ Thông báo mã xác nhận hiện ra.\n▪ Cách 2: Gửi mã xác nhận qua sim điện thoại\n▪ Chọn “SMS Gửi mã xác nhận về số điện thoại”\n▪ Kiểm tra mã ở Tin nhắn",
+          "image": "xac_nhan_otp.jpg"
+        },
+        {
+          "text": " Tìm thủ tục cần thực hiện\no Nhấn vào ô tìm kiếm để nhập từ khóa:\n▪ Cách 1: Nhập mã thủ tục 1.012783.\n▪ Cách 2: Nhập tên thủ tục: Cấp đổi Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất.\no Nhấn vào biểu tượng kính lúp hoặc Enter.\no Chọn thủ tục hiện ra trên màn hình.",
+          "image": "tu_khoa_cap_doi_so.png"
+        },
+        {
+          "text": " Chọn cơ quan thực hiện\no Chọn Tỉnh/Thành phố: Thành phố Đà Nẵng.\no Chọn Sở và Chi nhánh Văn phòng đăng ký đất đai nơi bạn sinh sống.",
+          "image": "chon_co_quan.png"
+        },
+        {
+          "text": "Có thể nhập tên Phường/Xã để lọc nhanh chi nhánh.",
+          "image": "nhap_ten_chi_nhanh.png"
+        },
+        {
+          "text": "Nhấn “Đồng ý”."
+        },
+        {
+          "text": " Kiểm tra lại thông tin về thủ tục và cơ quan thực hiện. Sau đó, chọn “Nộp trực tuyến” để tiến hành nộp hồ sơ trực tuyến."
+        },
+        {
+          "text": " Nhấn “Đồng ý” để xác nhận"
+        },
+        {
+          "text": " Nhập thông tin người nộp\no Nếu chủ hồ sơ đồng thời là người nộp hồ sơ thì chọn vào ô “Chủ hồ sơ cũng là người nộp hồ sơ”.\no Nếu người nộp hồ sơ là người nộp thay cho chủ hồ sơ thì nhập đầy đủ thông tin của chủ hồ sơ trừ mục “Họ và tên người nộp sơ”.",
+          "image": "thong_tin_nguoi_nop.png"
+        },
+        {
+          "text": "Hoàn thiện các thông tin liên quan đến chủ hồ sơ, những mục có (*) là những mục bắt buộc phải nhập thông tin:\n▪ Họ và tên chủ hồ sơ*.\n▪ Họ và tên người nộp hồ sơ*.\n▪ Ngày sinh*; Giới tính*; Số điện thoại*.\n▪ CMND/CCCD/MST/Mã định danh*.\n▪ Nội dung yêu cầu giải quyết*.\n▪ Quốc gia*; Tỉnh/TP*; Phường/Xã*.\n▪ Địa chỉ chi tiết* (Nhập địa chỉ trên CMND/CCCD/Căn cước)."
+        },
+        {
+          "text": " Nhập thông tin Địa chỉ thửa đất/ địa chỉ xây dựng\no Điền các thông tin cần thiết\no Nhấn “Tiếp tục”"
+        },
+        {
+          "text": " Tải các hồ sơ đã chuẩn bị\no Tích chọn vào ô vuông phía trước tên của những tài liệu mà bạn có.\no Nếu sử dụng máy tính: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin” để tải lên hồ sơ tương ứng.\no Nếu sử dụng điện thoại: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin”. Sau đó chụp giấy tờ. Đối với mỗi tài liệu, có thể chụp nhiều trang, mỗi trang chụp 1 lần và lặp lại đến khi đầy đủ tài liệu.\no Nhấn “Tiếp tục”"
+        },
+        {
+          "text": " Chọn “Hình thức nhận kết quả”\no Chọn “Nhận trực tiếp” để nhận kết quả tại cơ quan làm việc.\no Chọn “VNPOST” để nhận kết quả tại nhà qua đường bưu điện."
+        },
+        {
+          "text": " Chọn hình thức thanh toán\no Chọn “Trực tiếp” để nộp lệ phí tại cơ quan vào ngày nhận kết quả.\no Chọn “Thanh toán trực tuyến” để thực hiện chuyển khoản qua tài khoản ngân hàng hiển thị trên màn hình.\n▪ Chọn “Tôi chắc chắn rằng các thông tin khai báo trên là đúng sự thật và đồng ý chịu trách nhiệm trước pháp luật về lời khai trên.”\n▪ Nhập mã xác nhận",
+          "image": "thanh_toan_truc_tuyen.png"
+        },
+        {
+          "text": " Chọn “Nộp hồ sơ”\no Hệ thống sẽ hiển thị thông tin quá trình xử lý hồ sơ.\no Có thể kiểm tra chi tiết trên ứng dụng VNeID → mục Thông báo → Hệ thống.",
+          "image": "xem_ho_so.png"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "title": "Đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất",
+      "description": "Người yêu cầu đăng ký nộp hồ sơ đến một trong các địa điểm trên địa bàn cấp tỉnh sau đây: Văn phòng đăng ký đất đai - Sở Nông nghiệp và Môi trường/Sở Tài nguyên và Môi trường, Chi nhánh của Văn phòng đăng ký đất đai.",
+      "steps": [
+        {
+          "text": " Chuẩn bị hồ sơ\n(1) Phiếu yêu cầu theo Mẫu số 01a tại Phụ lục. Có thể tải mẫu tại: Mẫu đơn đăng ký biện pháp bảo đảm\n(2) Giấy chứng nhận (bản gốc).\n(3) Các giấy tờ chứng minh quyền sử dụng đất, quyền sở hữu tài sản (nếu có).",
+          "image": null
+        },
+        {
+          "text": " Truy cập Cổng Dịch vụ công Quốc gia: Cổng Dịch vụ công Quốc gia",
+          "image": null
+        },
+        {
+          "text": " Đăng nhập hệ thống\nBước 3.1: Nếu đang thực hiện trên máy tính\no Nhấn nút “Đăng nhập” (góc trên cùng bên phải).",
+          "image": "dang_nhap_chinh_web.png"
+        },
+        {
+          "text": "o Chọn hình thức: “Đăng nhập vào Tài khoản Định danh điện tử cấp bởi Bộ Công an dành cho Công dân”.",
+          "image": "dang_nhap_dinh_danh.png"
+        },
+        {
+          "text": "o Đăng nhập VNeID có 2 cách:\n▪ Cách 1: Đăng nhập tài khoản VNeID trực tiếp ngay trên máy tính\n▪ Nhập thông tin tài khoản\n▪ Nhấn “Đăng nhập”\n▪ Nhập mã xác nhận. Nhận mã được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã về qua ứng dụng VNeID.\n▪ Cách 2: Gửi mã về qua tin nhắn SMS trên điện thoại.",
+          "image": "xac_nhan_otp_may_tinh.png"
+        },
+        {
+          "text": " Mở ứng dụng VNeID trên điện thoại, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+          "image": "dang_nhap_vneid"
+        },
+        {
+          "text": "▪ Sử dụng điện thoại quét mã QR trên màn hình máy tính:\n▪ Nhấn vào biểu tượng quét QR trong ứng dụng.",
+          "image": "cach_quet_qr_bang_dt.png"
+        },
+        {
+          "text": "▪ Đưa điện thoại quét mã QR trên màn hình.",
+          "image": "qr_dang_nhap.png"
+        },
+        {
+          "text": "▪ Nhập mã passcode trên ứng dụng VNeID.\nLúc này, màn hình máy tính tự động đăng nhập thành công.",
+          "image": null
+        },
+        {
+          "text": " Nếu đang thực hiện trên điện thoại\no Nhấn vào thanh Menu (3 gạch) góc trên cùng bên phải và chọn “Đăng nhập”.",
+          "image": "dang_nhap_vneid_web.png"
+        },
+        {
+          "text": "o Đăng nhập tài khoản VNeID bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+          "image": "dang_nhap_vneid_bang_dt.jpg"
+        },
+        {
+          "text": "o Nhập mã xác nhận được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã xác nhận qua ứng dụng VNeID.\n▪ Mở ứng dụng, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.\n▪ Thông báo mã xác nhận hiện ra.\n▪ Cách 2: Gửi mã xác nhận qua sim điện thoại\n▪ Chọn “SMS Gửi mã xác nhận về số điện thoại”\n▪ Kiểm tra mã ở Tin nhắn",
+          "image": "xac_nhan_otp.jpg"
+        },
+        {
+          "text": " Tìm thủ tục cần thực hiện\no Nhấn vào ô tìm kiếm để nhập từ khóa:\n▪ Cách 1: Nhập mã thủ tục 1.011441.\n▪ Cách 2: Nhập tên thủ tục: Đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất.\no Nhấn vào biểu tượng kính lúp hoặc Enter.\no Chọn thủ tục hiện ra trên màn hình.",
+          "image": "tu_khoa_dang_ky_bao_dam.png"
+        },
+        {
+          "text": " Chọn cơ quan thực hiện\no Chọn Tỉnh/Thành phố: Thành phố Đà Nẵng.\no Chọn Sở và Chi nhánh Văn phòng đăng ký đất đai nơi bạn sinh sống.",
+          "image": "chon_co_quan.png"
+        },
+        {
+          "text": "o Có thể nhập tên Phường/Xã để lọc nhanh chi nhánh.",
+          "image": "nhap_ten_chi_nhanh.png"
+        },
+        {
+          "text": "o Nhấn “Đồng ý”.",
+          "image": null
+        },
+        {
+          "text": "Bước 6: Kiểm tra lại thông tin về thủ tục và cơ quan thực hiện. Sau đó, chọn “Nộp trực tuyến” để tiến hành nộp hồ sơ trực tuyến.",
+          "image": null
+        },
+        {
+          "text": "Bước 7: Nhấn “Đồng ý” để xác nhận",
+          "image": null
+        },
+        {
+          "text": "Bước 8: Nhập thông tin người nộp\no Nếu chủ hồ sơ đồng thời là người nộp hồ sơ thì chọn vào ô “Chủ hồ sơ cũng là người nộp hồ sơ”.\no Nếu người nộp hồ sơ là người nộp thay cho chủ hồ sơ thì nhập đầy đủ thông tin của chủ hồ sơ trừ mục “Họ và tên người nộp sơ”.",
+          "image": "thong_tin_nguoi_nop.png"
+        },
+        {
+          "text": "o Hoàn thiện các thông tin liên quan đến chủ hồ sơ, những mục có (*) là những mục bắt buộc phải nhập thông tin:\n▪ Họ và tên chủ hồ sơ*.\n▪ Họ và tên người nộp hồ sơ*.\n▪ Ngày sinh*; Giới tính*; Số điện thoại*.\n▪ CMND/CCCD/MST/Mã định danh*.\n▪ Nội dung yêu cầu giải quyết*.\n▪ Quốc gia*; Tỉnh/TP*; Phường/Xã*.\n▪ Địa chỉ chi tiết* (Nhập địa chỉ trên CMND/CCCD/Căn cước).",
+          "image": null
+        },
+        {
+          "text": "Bước 9: Nhập thông tin Địa chỉ thửa đất/ địa chỉ xây dựng\no Điền các thông tin cần thiết\no Nhấn “Tiếp tục”",
+          "image": null
+        },
+        {
+          "text": "Bước 10: Tải các hồ sơ đã chuẩn bị\no Tích chọn vào ô vuông phía trước tên của những tài liệu mà bạn có.\no Nếu sử dụng máy tính: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin” để tải lên hồ sơ tương ứng.\no Nếu sử dụng điện thoại: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin”. Sau đó chụp giấy tờ. Đối với mỗi tài liệu, có thể chụp nhiều trang, mỗi trang chụp 1 lần và lặp lại đến khi đầy đủ tài liệu.\no Nhấn “Tiếp tục”",
+          "image": null
+        },
+        {
+          "text": "Bước 11: Chọn “Hình thức nhận kết quả”\no Chọn “Nhận trực tiếp” để nhận kết quả tại cơ quan làm việc.\no Chọn “VNPOST” để nhận kết quả tại nhà qua đường bưu điện.",
+          "image": null
+        },
+        {
+          "text": "Bước 12: Chọn hình thức thanh toán\no Chọn “Trực tiếp” để nộp lệ phí tại cơ quan vào ngày nhận kết quả.\no Chọn “Thanh toán trực tuyến” để thực hiện chuyển khoản qua tài khoản ngân hàng hiển thị trên màn hình.\n▪ Chọn “Tôi chắc chắn rằng các thông tin khai báo trên là đúng sự thật và đồng ý chịu trách nhiệm trước pháp luật về lời khai trên.”\n▪ Nhập mã xác nhận",
+          "image": "thanh_toan_truc_tuyen.png"
+        },
+        {
+          "text": "Bước 13: Chọn “Nộp hồ sơ”\no Hệ thống sẽ hiển thị thông tin quá trình xử lý hồ sơ.\no Có thể kiểm tra chi tiết trên ứng dụng VNeID → mục Thông báo → Hệ thống.",
+          "image": "xem_ho_so.png"
+        }
+      ],
+      "note": null
+    },
+    {
+      "title": "5. Đăng ký thay đổi biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất",
+      "description": "− Người yêu cầu đăng ký nộp hồ sơ đến một trong các địa điểm trên địa bàn cấp tỉnh sau đây: Văn phòng đăng ký đất đai - Sở Nông nghiệp và Môi trường/Sở Tài nguyên và Môi trường, Chi nhánh của Văn phòng đăng ký đất đai.",
+      "steps": [
+        {
+          "step_number": 1,
+          "text": "Chuẩn bị hồ sơ\n(1) Phiếu yêu cầu theo Mẫu số 02a tại Phụ lục. Có thể tải mẫu tại: Mẫu đơn đăng ký thay đổi biện pháp bảo đảm\n(2) Giấy chứng nhận (bản gốc) trong trường hợp tài sản bảo đảm có Giấy chứng nhận.\n(3) Văn bản sửa đổi, bổ sung hợp đồng bảo đảm trong trường hợp đăng ký thay đổi theo thỏa thuận trong văn bản này.\n(4) Văn bản chuyển giao quyền đòi nợ, chuyển giao nghĩa vụ trong trường hợp đăng ký thay đổi do chuyển giao quyền đòi nợ, chuyển giao nghĩa vụ\n(5) Văn bản khác chứng minh có căn cứ đăng ký thay đổi đối với trường hợp không thuộc điểm a và điểm b khoản 2 Điều 32 Nghị định số 99/2022/NĐ-CP."
+        },
+        {
+          "step_number": 2,
+          "text": "Truy cập Cổng Dịch vụ công Quốc gia: Cổng Dịch vụ công Quốc gia"
+        },
+        {
+          "step_number": 3,
+          "text": "Đăng nhập hệ thống",
+          "sub_steps": [
+            {
+              "text": "Bước 3.1: Nếu đang thực hiện trên máy tính\n- Nhấn nút “Đăng nhập” (góc trên cùng bên phải).\n- Chọn hình thức: “Đăng nhập vào Tài khoản Định danh điện tử cấp bởi Bộ Công an dành cho Công dân”.",
+              "image": "dang_nhap_chinh_web.png"
+            },
+            {
+              "text": "Đăng nhập VNeID có 2 cách:\n▪ Cách 1: Đăng nhập tài khoản VNeID trực tiếp ngay trên máy tính\n▪ Nhập thông tin tài khoản\n▪ Nhấn “Đăng nhập”\n▪ Nhập mã xác nhận. Nhận mã được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã về qua ứng dụng VNeID.\n▪ Cách 2: Gửi mã về qua tin nhắn SMS trên điện thoại.",
+              "image": "xac_nhan_otp_may_tinh.png"
+            },
+            {
+              "text": "▪ Cách 2: Mở ứng dụng VNeID trên điện thoại, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+              "image": "dang_nhap_vneid.jpg"
+            },
+            {
+              "text": "▪ Sử dụng điện thoại quét mã QR trên màn hình máy tính:\n▪ Nhấn vào biểu tượng quét QR trong ứng dụng.\n▪ Đưa điện thoại quét mã QR trên màn hình.\n▪ Nhập mã passcode trên ứng dụng VNeID.\nLúc này, màn hình máy tính tự động đăng nhập thành công.",
+              "image": "cach_quet_qr_bang_dt.png"
+            },
+            {
+              "text": "Bước 3.2: Nếu đang thực hiện trên điện thoại\n- Nhấn vào thanh Menu (3 gạch) góc trên cùng bên phải và chọn “Đăng nhập”.",
+              "image": "dang_nhap_vneid_web.png"
+            },
+            {
+              "text": "▪ Đăng nhập tài khoản VNeID bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+              "image": "dang_nhap_vneid_bang_dt.jpg"
+            },
+            {
+              "text": "▪ Nhập mã xác nhận được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã xác nhận qua ứng dụng VNeID.\n▪ Mở ứng dụng, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.\n▪ Thông báo mã xác nhận hiện ra.\n▪ Cách 2: Gửi mã xác nhận qua sim điện thoại\n▪ Chọn “SMS Gửi mã xác nhận về số điện thoại”\n▪ Kiểm tra mã ở Tin nhắn",
+              "image": "xac_nhan_otp.jpg"
+            }
+          ]
+        },
+        {
+          "step_number": 4,
+          "text": "Tìm thủ tục cần thực hiện\n▪ Cách 1: Nhập mã thủ tục 1.011442.\n▪ Cách 2: Nhập tên thủ tục: Đăng ký thay đổi biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất.\n▪ Nhấn vào biểu tượng kính lúp hoặc Enter.\n▪ Chọn thủ tục hiện ra trên màn hình.",
+          "image": "tu_khoa_thay_doi_bao_dam.png"
+        },
+        {
+          "step_number": 5,
+          "text": "Chọn cơ quan thực hiện\n▪ Chọn Tỉnh/Thành phố: Thành phố Đà Nẵng.\n▪ Chọn Sở và Chi nhánh Văn phòng đăng ký đất đai nơi bạn sinh sống.\n▪ Có thể nhập tên Phường/Xã để lọc nhanh chi nhánh.\n▪ Nhấn “Đồng ý”.",
+          "image": "chon_co_quan.png"
+        },
+        {
+          "step_number": 6,
+          "text": "Kiểm tra lại thông tin về thủ tục và cơ quan thực hiện. Sau đó, chọn “Nộp trực tuyến” để tiến hành nộp hồ sơ trực tuyến."
+        },
+        {
+          "step_number": 7,
+          "text": "Nhấn “Đồng ý” để xác nhận"
+        },
+        {
+          "step_number": 8,
+          "text": "Nhập thông tin người nộp\n▪ Nếu chủ hồ sơ đồng thời là người nộp hồ sơ thì chọn vào ô “Chủ hồ sơ cũng là người nộp hồ sơ”.\n▪ Nếu người nộp hồ sơ là người nộp thay cho chủ hồ sơ thì nhập đầy đủ thông tin của chủ hồ sơ trừ mục “Họ và tên người nộp sơ”.",
+          "image": "thong_tin_nguoi_nop.png"
+        },
+        {
+          "step_number": 9,
+          "text": "Nhập thông tin Địa chỉ thửa đất/ địa chỉ xây dựng\n▪ Điền các thông tin cần thiết\n▪ Nhấn “Tiếp tục”"
+        },
+        {
+          "step_number": 10,
+          "text": "Tải các hồ sơ đã chuẩn bị\n▪ Tích chọn vào ô vuông phía trước tên của những tài liệu mà bạn có.\n▪ Nếu sử dụng máy tính: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin” để tải lên hồ sơ tương ứng.\n▪ Nếu sử dụng điện thoại: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin”. Sau đó chụp giấy tờ.\n▪ Đối với mỗi tài liệu, có thể chụp nhiều trang, mỗi trang chụp 1 lần và lặp lại đến khi đầy đủ tài liệu.\n▪ Nhấn “Tiếp tục”."
+        },
+        {
+          "step_number": 11,
+          "text": "Chọn “Hình thức nhận kết quả”\n▪ Chọn “Nhận trực tiếp” để nhận kết quả tại cơ quan làm việc.\n▪ Chọn “VNPOST” để nhận kết quả tại nhà qua đường bưu điện."
+        },
+        {
+          "step_number": 12,
+          "text": "Chọn hình thức thanh toán\n▪ Chọn “Trực tiếp” để nộp lệ phí tại cơ quan vào ngày nhận kết quả.\n▪ Chọn “Thanh toán trực tuyến” để thực hiện chuyển khoản qua tài khoản ngân hàng hiển thị trên màn hình.\n▪ Chọn “Tôi chắc chắn rằng các thông tin khai báo trên là đúng sự thật và đồng ý chịu trách nhiệm trước pháp luật về lời khai trên.”\n▪ Nhập mã xác nhận",
+          "image": "thanh_toan_truc_tuyen.png"
+        },
+        {
+          "step_number": 13,
+          "text": "Chọn “Nộp hồ sơ”\n▪ Hệ thống sẽ hiển thị thông tin quá trình xử lý hồ sơ.\n▪ Có thể kiểm tra chi tiết trên ứng dụng VNeID → mục Thông báo → Hệ thống.",
+          "image": "xem_ho_so.png"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "title": "6. Xóa đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất",
+      "description": "− Người yêu cầu đăng ký nộp hồ sơ đến một trong các địa điểm trên địa bàn cấp tỉnh sau đây: Văn phòng đăng ký đất đai - Sở Nông nghiệp và Môi trường/Sở Tài nguyên và Môi trường, Chi nhánh của Văn phòng đăng ký đất đai.",
+      "steps": [
+        {
+          "step_number": 1,
+          "text": "Chuẩn bị hồ sơ\n(1) Phiếu yêu cầu theo Mẫu số 03a tại Phụ lục. Có thể tải mẫu tại: Mẫu đơn xóa biện pháp bảo đảm\n(2) Giấy chứng nhận (bản gốc) trong trường hợp tài sản bảo đảm có Giấy chứng nhận.\n(3) Trường hợp người yêu cầu xóa đăng ký không phải bên nhận bảo đảm và Phiếu yêu cầu không có chữ ký, con dấu của bên nhận bảo đảm, ngoài hồ sơ theo Điều 33.1 và 33.2 Nghị định 99/2022/NĐ-CP, cần nộp thêm một trong các giấy tờ (01 bản chính hoặc bản sao chứng thực):\n1. Văn bản bên nhận bảo đảm đồng ý xóa đăng ký, hoặc xác nhận hợp đồng đã chấm dứt/được thanh lý/giải chấp (khi người yêu cầu là bên bảo đảm).\n2. Hợp đồng/văn bản chứng minh việc chuyển giao hợp pháp tài sản bảo đảm (khi người yêu cầu là người nhận chuyển giao hợp pháp).\n3. Hợp đồng mua bán tài sản đấu giá hoặc văn bản xác nhận kết quả thi hành án (khi người yêu cầu là cơ quan thi hành án, Chấp hành viên hoặc người mua tài sản).\n4. Văn bản của cơ quan có thẩm quyền xác nhận việc bên nhận bảo đảm thay đổi pháp lý (tổ chức thành doanh nghiệp có vốn nước ngoài, công dân Việt Nam thành công dân nước ngoài).\n5. Văn bản xác nhận giải thể pháp nhân (trường hợp pháp nhân bị giải thể)."
+        },
+        {
+          "step_number": 2,
+          "text": "Truy cập Cổng Dịch vụ công Quốc gia: Cổng Dịch vụ công Quốc gia"
+        },
+        {
+          "step_number": 3,
+          "text": "Đăng nhập hệ thống",
+          "sub_steps": [
+            {
+              "text": "Bước 3.1: Nếu đang thực hiện trên máy tính\n- Nhấn nút “Đăng nhập” (góc trên cùng bên phải).\n- Chọn hình thức: “Đăng nhập vào Tài khoản Định danh điện tử cấp bởi Bộ Công an dành cho Công dân”.",
+              "image": "dang_nhap_chinh_web.png"
+            },
+            {
+              "text": "Đăng nhập VNeID có 2 cách:\n▪ Cách 1: Đăng nhập tài khoản VNeID trực tiếp ngay trên máy tính\n▪ Nhập thông tin tài khoản\n▪ Nhấn “Đăng nhập”\n▪ Nhập mã xác nhận. Nhận mã được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã về qua ứng dụng VNeID.\n▪ Cách 2: Gửi mã về qua tin nhắn SMS trên điện thoại.",
+              "image": "xac_nhan_otp_may_tinh.png"
+            },
+            {
+              "text": "▪ Cách 2: Mở ứng dụng VNeID trên điện thoại, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+              "image": "dang_nhap_vneid"
+            },
+            {
+              "text": "▪ Sử dụng điện thoại quét mã QR trên màn hình máy tính:\n▪ Nhấn vào biểu tượng quét QR trong ứng dụng.\n▪ Đưa điện thoại quét mã QR trên màn hình.\n▪ Nhập mã passcode trên ứng dụng VNeID.\nLúc này, màn hình máy tính tự động đăng nhập thành công.",
+              "image": "cach_quet_qr_bang_dt.png"
+            },
+            {
+              "text": "Bước 3.2: Nếu đang thực hiện trên điện thoại\n- Nhấn vào thanh Menu (3 gạch) góc trên cùng bên phải và chọn “Đăng nhập”.",
+              "image": "dang_nhap_vneid_web.png"
+            },
+            {
+              "text": "▪ Đăng nhập tài khoản VNeID bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+              "image": "dang_nhap_vneid_bang_dt.jpg"
+            },
+            {
+              "text": "▪ Nhập mã xác nhận được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã xác nhận qua ứng dụng VNeID.\n▪ Mở ứng dụng, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.\n▪ Thông báo mã xác nhận hiện ra.\n▪ Cách 2: Gửi mã xác nhận qua sim điện thoại\n▪ Chọn “SMS Gửi mã xác nhận về số điện thoại”\n▪ Kiểm tra mã ở Tin nhắn",
+              "image": "xac_nhan_otp.jpg"
+            }
+          ]
+        },
+        {
+          "step_number": 4,
+          "text": "Tìm thủ tục cần thực hiện\n▪ Cách 1: Nhập mã thủ tục 1.011443.\n▪ Cách 2: Nhập tên thủ tục: Xóa đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất.\n▪ Nhấn vào biểu tượng kính lúp hoặc Enter.\n▪ Chọn thủ tục hiện ra trên màn hình.",
+          "image": "tu_khoa_xoa_bao_dam.png"
+        },
+        {
+          "step_number": 5,
+          "text": "Chọn cơ quan thực hiện\n▪ Chọn Tỉnh/Thành phố: Thành phố Đà Nẵng.\n▪ Chọn Sở và Chi nhánh Văn phòng đăng ký đất đai nơi bạn sinh sống.\n▪ Có thể nhập tên Phường/Xã để lọc nhanh chi nhánh.\n▪ Nhấn “Đồng ý”.",
+          "image": "chon_co_quan.png"
+        },
+        {
+          "step_number": 6,
+          "text": "Kiểm tra lại thông tin về thủ tục và cơ quan thực hiện. Sau đó, chọn “Nộp trực tuyến” để tiến hành nộp hồ sơ trực tuyến."
+        },
+        {
+          "step_number": 7,
+          "text": "Nhấn “Đồng ý” để xác nhận"
+        },
+        {
+          "step_number": 8,
+          "text": "Nhập thông tin người nộp\n▪ Nếu chủ hồ sơ đồng thời là người nộp hồ sơ thì chọn vào ô “Chủ hồ sơ cũng là người nộp hồ sơ”.\n▪ Nếu người nộp hồ sơ là người nộp thay cho chủ hồ sơ thì nhập đầy đủ thông tin của chủ hồ sơ trừ mục “Họ và tên người nộp sơ”.",
+          "image": "thong_tin_nguoi_nop.png"
+        },
+        {
+          "step_number": 9,
+          "text": "Nhập thông tin Địa chỉ thửa đất/ địa chỉ xây dựng\n▪ Điền các thông tin cần thiết\n▪ Nhấn “Tiếp tục”"
+        },
+        {
+          "step_number": 10,
+          "text": "Tải các hồ sơ đã chuẩn bị\n▪ Tích chọn vào ô vuông phía trước tên của những tài liệu mà bạn có.\n▪ Nếu sử dụng máy tính: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin” để tải lên hồ sơ tương ứng.\n▪ Nếu sử dụng điện thoại: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin”. Sau đó chụp giấy tờ.\n▪ Đối với mỗi tài liệu, có thể chụp nhiều trang, mỗi trang chụp 1 lần và lặp lại đến khi đầy đủ tài liệu.\n▪ Nhấn “Tiếp tục”."
+        },
+        {
+          "step_number": 11,
+          "text": "Chọn “Hình thức nhận kết quả”\n▪ Chọn “Nhận trực tiếp” để nhận kết quả tại cơ quan làm việc.\n▪ Chọn “VNPOST” để nhận kết quả tại nhà qua đường bưu điện."
+        },
+        {
+          "step_number": 12,
+          "text": "Chọn hình thức thanh toán\n▪ Chọn “Trực tiếp” để nộp lệ phí tại cơ quan vào ngày nhận kết quả.\n▪ Chọn “Thanh toán trực tuyến” để thực hiện chuyển khoản qua tài khoản ngân hàng hiển thị trên màn hình.\n▪ Chọn “Tôi chắc chắn rằng các thông tin khai báo trên là đúng sự thật và đồng ý chịu trách nhiệm trước pháp luật về lời khai trên.”\n▪ Nhập mã xác nhận",
+          "image": "thanh_toan_truc_tuyen.png"
+        },
+        {
+          "step_number": 13,
+          "text": "Chọn “Nộp hồ sơ”\n▪ Hệ thống sẽ hiển thị thông tin quá trình xử lý hồ sơ.\n▪ Có thể kiểm tra chi tiết trên ứng dụng VNeID → mục Thông báo → Hệ thống.",
+          "image": "xem_ho_so.png"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "title": "7. Thủ tục cấp Giấy xác nhận tình trạng hôn nhân",
+      "description": "− Cơ quan thực hiện: UBND cấp Xã/Phường.\n− Yêu cầu, điều kiện thực hiện đối với trường hợp xác nhận tình trạng hôn nhân nhằm mục đích kết hôn (Những trường hợp khác thì không cần)\n o Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên;\n o Việc kết hôn do nam và nữ tự nguyện quyết định;\n o Không bị mất năng lực hành vi dân sự;\n o Việc kết hôn không thuộc một trong các trường hợp cấm kết hôn, gồm:\n ▪ Kết hôn giả tạo, ly hôn giả tạo;\n ▪ Tảo hôn, cưỡng ép kết hôn, lừa dối kết hôn, cản trở kết hôn;\n ▪ Người đang có vợ, có chồng mà kết hôn với người khác hoặc chưa có vợ, chưa có chồng mà kết hôn với người đang có chồng, có vợ;\n ▪ Kết hôn giữa những người cùng dòng máu về trực hệ; giữa những người có họ trong phạm vi ba đời; giữa cha, mẹ nuôi với con nuôi; giữa người đã từng là cha, mẹ nuôi với con nuôi, cha chồng với con dâu, mẹ vợ với con rể, cha dượng với con riêng của vợ, mẹ kế với con riêng của chồng.\n ▪ Nhà nước không thừa nhận hôn nhân giữa những người cùng giới tính.",
+      "steps": [
+        {
+          "step_number": 1,
+          "text": "Chuẩn bị hồ sơ\n(1) Mẫu điện tử tương tác cấp Giấy xác nhận tình trạng hôn nhân. Có thể tải mẫu tại: Mẫu đơn xác nhận tình trạng hôn nhân trực tuyến\n(2) Giấy tờ bổ sung (tùy trường hợp cụ thể):\n o Trường hợp người yêu cầu cấp Giấy xác nhận tình trạng hôn nhân đã có vợ hoặc chồng nhưng đã ly hôn hoặc người vợ/chồng đã chết thì phải xuất trình (bản chính) hoặc nộp bản sao giấy tờ hợp lệ để chứng minh.\n o Công dân Việt Nam đã ly hôn, hủy việc kết hôn ở nước ngoài thì phải nộp bản sao Trích lục ghi chú ly hôn.\n o Trường hợp cá nhân yêu cầu cấp lại Giấy xác nhận tình trạng hôn nhân để sử dụng vào mục đích khác hoặc do Giấy xác nhận tình trạng hôn nhân đã hết thời hạn sử dụng theo quy định thì phải nộp lại Giấy xác nhận tình trạng hôn nhân đã được cấp trước đó.\n o Văn bản ủy quyền theo quy định của pháp luật trong trường hợp ủy quyền thực hiện việc cấp Giấy xác nhận tình trạng hôn nhân. Trường hợp người được ủy quyền là ông, bà, cha, mẹ, con, vợ, chồng, anh, chị, em ruột của người ủy quyền thì văn bản ủy quyền không phải chứng thực.\n(3) Các giấy tờ phải xuất trình tại cơ quan:\n o Hộ chiếu, Chứng minh nhân dân, Thẻ căn cước công dân, Căn cước điện tử, Giấy chứng nhận căn cước, hoặc các giấy tờ khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\n o Giấy tờ chứng minh nơi cư trú, trong trường hợp cơ quan đăng ký hộ tịch không thể khai thác được thông tin này từ Cơ sở dữ liệu quốc gia về dân cư theo quy định tại khoản 2 Điều 14 Nghị định 104/2022/NĐ-CP. Nếu cơ quan đã khai thác được thông tin cư trú qua CSDL quốc gia, thì người dân không phải xuất trình (khi nộp trực tiếp) hoặc tải lên (khi nộp trực tuyến)."
+        },
+        {
+          "step_number": 2,
+          "text": "Truy cập Cổng Dịch vụ công Quốc gia: Cổng Dịch vụ công Quốc gia"
+        },
+        {
+          "step_number": 3,
+          "text": "Đăng nhập hệ thống",
+          "sub_steps": [
+            {
+              "text": "Bước 3.1: Nếu đang thực hiện trên máy tính\n- Nhấn nút “Đăng nhập” (góc trên cùng bên phải).",
+              "image": "dang_nhap_chinh_web.png"
+            },
+            {
+              "text": "Chọn hình thức: “Đăng nhập vào Tài khoản Định danh điện tử cấp bởi Bộ Công an dành cho Công dân”.",
+              "image": "dang_nhap_dinh_danh.png"
+            },
+            {
+              "text": "Đăng nhập VNeID có 2 cách:\n▪ Cách 1: Đăng nhập tài khoản VNeID trực tiếp ngay trên máy tính\n▪ Nhập thông tin tài khoản\n▪ Nhấn “Đăng nhập”\n▪ Nhập mã xác nhận. Nhận mã được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã về qua ứng dụng VNeID.\n▪ Cách 2: Gửi mã về qua tin nhắn SMS trên điện thoại.",
+              "image": "xac_nhan_otp_may_tinh.png"
+            },
+            {
+              "text": "▪ Cách 2: Mở ứng dụng VNeID trên điện thoại, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+              "image": "dang_nhap_vneid"
+            },
+            {
+              "text": "Sử dụng điện thoại quét mã QR trên màn hình máy tính:\n▪ Nhấn vào biểu tượng quét QR trong ứng dụng.\n▪ Đưa điện thoại quét mã QR trên màn hình.\n▪ Nhập mã passcode trên ứng dụng VNeID.\nLúc này, màn hình máy tính tự động đăng nhập thành công.",
+              "image": "cach_quet_qr_bang_dt.png"
+            },
+            {
+              "text": "Bước 3.2: Nếu đang thực hiện trên điện thoại\n- Nhấn vào thanh Menu (3 gạch) góc trên cùng bên phải và chọn “Đăng nhập”.",
+              "image": "dang_nhap_vneid_web.png"
+            },
+            {
+              "text": "Đăng nhập tài khoản VNeID bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.",
+              "image": "dang_nhap_vneid_bang_dt.jpg"
+            },
+            {
+              "text": "Nhập mã xác nhận được gửi về qua 2 cách:\n▪ Cách 1 (Mặc định): Gửi mã xác nhận qua ứng dụng VNeID.\n▪ Mở ứng dụng, đăng nhập bằng Số định danh cá nhân/CCCD và mật khẩu. Sau đó, nhấn “Đăng nhập”.\n▪ Nhập mã xác nhận đang hiện ra.\n▪ Cách 2: Gửi mã xác nhận qua sim điện thoại\n▪ Chọn “SMS Gửi mã xác nhận về số điện thoại”\n▪ Kiểm tra mã ở Tin nhắn",
+              "image": "xac_nhan_otp.jpg"
+            }
+          ]
+        },
+        {
+          "step_number": 4,
+          "text": "Tìm thủ tục cần thực hiện\n▪ Cách 1: Nhập mã thủ tục 1.004873.\n▪ Cách 2: Nhập tên thủ tục: Thủ tục cấp Giấy xác nhận tình trạng hôn nhân.\n▪ Nhấn vào biểu tượng kính lúp hoặc Enter.\n▪ Chọn thủ tục hiện ra trên màn hình.",
+          "image": "tu_khoa_xac_nhan_hon_nhan.png"
+        },
+        {
+          "step_number": 5,
+          "text": "Chọn cơ quan thực hiện\n▪ Chọn Tỉnh/Thành phố: Thành phố Đà Nẵng.\n▪ Chọn Phường/Xã nơi bạn sinh sống. Ngoài ra, có thể nhập tên Phường/Xã để lọc nhanh.\n▪ Nhấn “Đồng ý”."
+        },
+        {
+          "step_number": 6,
+          "text": "Kiểm tra lại thông tin về thủ tục và cơ quan thực hiện. Sau đó, chọn “Nộp trực tuyến” để tiến hành nộp hồ sơ trực tuyến."
+        },
+        {
+          "step_number": 7,
+          "text": "Nhấn “Đồng ý” để xác nhận"
+        },
+        {
+          "step_number": 8,
+          "text": "Nhập thông tin người nộp\n▪ Nếu chủ hồ sơ đồng thời là người nộp hồ sơ thì chọn vào ô “Chủ hồ sơ cũng là người nộp hồ sơ”.\n▪ Nếu người nộp hồ sơ là người nộp thay cho chủ hồ sơ thì nhập đầy đủ thông tin của chủ hồ sơ trừ mục “Họ và tên người nộp sơ”.",
+          "image": "thong_tin_nguoi_nop.png"
+        },
+        {
+          "step_number": 9,
+          "text": "Hoàn thành “Tờ khai cấp giấy xác nhận tình trạng hôn nhân”.\nLưu ý: Nhập đầy đủ các thông tin bắt buộc (*)."
+        },
+        {
+          "step_number": 10,
+          "text": "Hoàn thành “Thông tin về người đăng ký xác nhận tình trạng hôn nhân” và “Thông tin về người đề nghị cấp xác nhận tình trạng hôn nhân”.\nSau đó, nhấn “Tiếp tục”."
+        },
+        {
+          "step_number": 11,
+          "text": "Tải các hồ sơ đã chuẩn bị\n▪ Tích chọn vào ô vuông phía trước tên của những tài liệu mà bạn có.\n▪ Nếu sử dụng máy tính: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin” để tải lên hồ sơ tương ứng.\n▪ Nếu sử dụng điện thoại: Tại mục “Thành phần hồ sơ”, nhấn vào “Chọn tệp tin”. Sau đó chụp giấy tờ.\n▪ Đối với mỗi tài liệu, có thể chụp nhiều trang, mỗi trang chụp 1 lần và lặp lại đến khi đầy đủ tài liệu.\n▪ Nhấn “Tiếp tục”."
+        },
+        {
+          "step_number": 12,
+          "text": "Chọn “Hình thức nhận kết quả”\n▪ Chọn “Nhận trực tiếp” để nhận kết quả tại cơ quan làm việc.\n▪ Chọn “VNPOST” để nhận kết quả tại nhà qua đường bưu điện."
+        },
+        {
+          "step_number": 13,
+          "text": "Chọn hình thức thanh toán\n▪ Chọn “Trực tiếp” để nộp lệ phí tại cơ quan vào ngày nhận kết quả.\n▪ Chọn “Thanh toán trực tuyến” để thực hiện chuyển khoản qua tài khoản ngân hàng hiển thị trên màn hình.\n▪ Chọn “Tôi chắc chắn rằng các thông tin khai báo trên là đúng sự thật và đồng ý chịu trách nhiệm trước pháp luật về lời khai trên.”\n▪ Nhập mã xác nhận",
+          "image": "thanh_toan_truc_tuyen.png"
+        },
+        {
+          "step_number": 14,
+          "text": "Chọn “Nộp hồ sơ”\n▪ Hệ thống sẽ hiển thị thông tin quá trình xử lý hồ sơ.\n▪ Có thể kiểm tra chi tiết trên ứng dụng VNeID → mục Thông báo → Hệ thống.",
+          "image": "xem_ho_so.png"
+        }
+      ]
+    }
+  ]
+}
+
+
+

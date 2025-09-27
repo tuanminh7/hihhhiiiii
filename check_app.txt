@@ -1,0 +1,819 @@
+from flask import Flask, render_template, request, jsonify
+import json
+import re
+import os
+import base64
+from datetime import datetime
+import logging
+from werkzeug.utils import secure_filename
+import uuid
+import requests   
+import numpy as np
+from textblob import TextBlob
+import glob
+from datetime import timedelta
+try:
+    from sentence_transformers import SentenceTransformer
+except ImportError:
+    print("Cảnh báo: sentence_transformers chưa được cài đặt. Chạy: pip install sentence-transformers")
+    SentenceTransformer = None
+
+app = Flask(__name__)
+
+UPLOAD_FOLDER = 'static/uploads'
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+MAX_CONTENT_LENGTH = 16 * 1024 * 1024  
+
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+app.config['MAX_CONTENT_LENGTH'] = MAX_CONTENT_LENGTH
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+# Tạo thư mục logs
+LOG_FOLDER = 'logs'
+os.makedirs(LOG_FOLDER, exist_ok=True)
+
+# Cấu hình logging với file handler
+log_filename = os.path.join(LOG_FOLDER, f'chatbot_{datetime.now().strftime("%Y%m%d")}.log')
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler(log_filename, encoding='utf-8'),
+        logging.StreamHandler()  # Vẫn hiển thị trên console
+    ]
+)
+logger = logging.getLogger(__name__)
+
+with open("data.json", "r", encoding="utf-8") as f:
+    DATA = json.load(f)
+
+def allowed_file(filename):
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def save_uploaded_image(file):
+    if file and allowed_file(file.filename):
+        filename = secure_filename(file.filename)
+        unique_filename = f"{uuid.uuid4().hex}_{filename}"
+        file_path = os.path.join(app.config['UPLOAD_FOLDER'], unique_filename)
+        try:
+            file.save(file_path)
+            return f"static/uploads/{unique_filename}"
+        except Exception as e:
+            logger.error(f"Error saving file: {str(e)}")
+            return None
+    return None
+
+def ask_gemini(prompt, image_path=None, context_data=None):
+    """Enhanced Gemini API với hỗ trợ ảnh và context"""
+    try:
+        API_KEY = "AIzaSyAb-qNix3FNMtLgS9Db1YJwpAEod6B5WrQ" 
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={API_KEY}"
+        
+        # Tạo enhanced prompt với context
+        enhanced_prompt = prompt
+        if context_data and not image_path:
+            enhanced_prompt = f"Dựa vào thông tin context sau về các thủ tục hành chính:\n{context_data}\n\nCâu hỏi của người dùng: {prompt}"
+        
+        parts = [{"text": enhanced_prompt}]
+        
+        # Nếu có ảnh, thêm vào request
+        if image_path:
+            with open(image_path, "rb") as image_file:
+                encoded_image = base64.b64encode(image_file.read()).decode()
+            
+            # Xác định mime type
+            file_ext = image_path.split('.')[-1].lower()
+            mime_types = {
+                'jpg': 'image/jpeg', 'jpeg': 'image/jpeg',
+                'png': 'image/png', 'gif': 'image/gif', 'webp': 'image/webp'
+            }
+            mime_type = mime_types.get(file_ext, 'image/jpeg')
+            
+            parts.append({
+                "inline_data": {
+                    "mime_type": mime_type,
+                    "data": encoded_image
+                }
+            })
+        
+        payload = {"contents": [{"parts": parts}]}
+        headers = {"Content-Type": "application/json"}
+
+        response = requests.post(url, json=payload, headers=headers)
+        data = response.json()
+
+        logger.info(f"Gemini raw response: {data}")
+
+        if "candidates" in data and len(data["candidates"]) > 0:
+            return data["candidates"][0]["content"]["parts"][0].get("text", "...")
+        elif "error" in data:
+            return f"Lỗi từ Gemini API: {data['error'].get('message', 'Không rõ lỗi')}"
+        else:
+            return "Xin lỗi, tôi chưa thể trả lời câu hỏi này ngay bây giờ."
+    
+    except Exception as e:
+        logger.error(f"Gemini API error: {str(e)}")
+        return "Xin lỗi, tôi chưa thể kết nối tới AI ngay bây giờ."
+
+class SentimentAnalyzer:
+    """Phân tích cảm xúc người dùng"""
+    
+    def __init__(self):
+        # Keywords cho các cảm xúc khác nhau
+        self.emotion_keywords = {
+            "urgent": ["gấp", "khẩn cấp", "nhanh", "cần ngay", "tốc độ", "vội", "cấp bách"],
+            "frustrated": ["không được", "lỗi", "thất bại", "bực", "tệ", "khó chịu", "phức tạp", "mệt", "chán"],
+            "confused": ["không hiểu", "loay hoay", "bối rối", "không biết", "thế nào", "làm sao", "hướng dẫn", "giải thích"],
+            "worried": ["lo lắng", "sợ", "hại", "quan trọng", "cẩn thận", "đúng không", "có được không"],
+            "satisfied": ["cảm ơn", "tuyệt vời", "hữu ích", "hay", "tốt", "rõ ràng", "dễ hiểu"],
+            "polite": ["xin chào", "cho hỏi", "làm ơn", "vui lòng", "cảm ơn", "xin lỗi"]
+        }
+    
+    def analyze_emotion(self, text):
+        """Phân tích cảm xúc từ text"""
+        text_lower = text.lower()
+        scores = {}
+        
+        # Tính điểm cho mỗi cảm xúc
+        for emotion, keywords in self.emotion_keywords.items():
+            score = sum(1 for keyword in keywords if keyword in text_lower)
+            if score > 0:
+                scores[emotion] = score
+        
+        # Sử dụng TextBlob để phân tích polarity
+        try:
+            blob = TextBlob(text)
+            polarity = blob.sentiment.polarity
+            
+            if polarity < -0.3:
+                scores["negative"] = abs(polarity)
+            elif polarity > 0.3:
+                scores["positive"] = polarity
+        except:
+            pass
+        
+        # Trả về cảm xúc chính và confidence
+        if scores:
+            primary_emotion = max(scores.items(), key=lambda x: x[1])
+            return {
+                "emotion": primary_emotion[0],
+                "confidence": min(primary_emotion[1] * 0.3, 1.0),
+                "all_emotions": scores
+            }
+        
+        return {"emotion": "neutral", "confidence": 0.5, "all_emotions": {}}
+    
+    def get_response_tone(self, emotion_result):
+        """Xác định tone phản hồi dựa trên cảm xúc"""
+        emotion = emotion_result.get("emotion", "neutral")
+        
+        tone_mapping = {
+            "urgent": "Tôi hiểu bạn cần giải quyết gấp. ",
+            "frustrated": "Tôi thấy bạn đang gặp khó khăn. Để tôi hỗ trợ bạn chi tiết hơn. ",
+            "confused": "Tôi sẽ giải thích rõ ràng và từng bước để bạn dễ hiểu. ",
+            "worried": "Đừng lo lắng, tôi sẽ hướng dẫn bạn cẩn thận. ",
+            "satisfied": "Rất vui được giúp bạn! ",
+            "polite": "Cảm ơn bạn đã lịch sự. ",
+            "negative": "Tôi hiểu bạn không hài lòng. Hãy để tôi cải thiện. ",
+            "positive": "Tuyệt vời! "
+        }
+        
+        return tone_mapping.get(emotion, "")
+
+class LogAnalyzer:
+    """Phân tích và đọc log files"""
+    
+    def __init__(self, log_folder='logs'):
+        self.log_folder = log_folder
+        
+    def get_log_files(self):
+        """Lấy danh sách tất cả file log"""
+        try:
+            log_pattern = os.path.join(self.log_folder, 'chatbot_*.log')
+            log_files = glob.glob(log_pattern)
+            
+            # Sắp xếp theo thời gian (mới nhất trước)
+            log_files.sort(key=os.path.getmtime, reverse=True)
+            
+            return [{
+                'filename': os.path.basename(f),
+                'full_path': f,
+                'size': os.path.getsize(f),
+                'modified': datetime.fromtimestamp(os.path.getmtime(f)).isoformat()
+            } for f in log_files]
+        except Exception as e:
+            logger.error(f"Lỗi đọc danh sách log files: {e}")
+            return []
+    
+    def read_log_file(self, filename, lines=100):
+        """Đọc nội dung file log"""
+        try:
+            log_path = os.path.join(self.log_folder, filename)
+            if not os.path.exists(log_path):
+                return {"error": "File không tồn tại"}
+            
+            with open(log_path, 'r', encoding='utf-8') as f:
+                all_lines = f.readlines()
+            
+            # Lấy N dòng cuối cùng
+            recent_lines = all_lines[-lines:] if lines > 0 else all_lines
+            
+            return {
+                "filename": filename,
+                "total_lines": len(all_lines),
+                "returned_lines": len(recent_lines),
+                "content": recent_lines
+            }
+        except Exception as e:
+            logger.error(f"Lỗi đọc log file {filename}: {e}")
+            return {"error": str(e)}
+    
+    def analyze_logs(self, hours=24):
+        """Phân tích log trong N giờ gần đây"""
+        try:
+            cutoff_time = datetime.now() - timedelta(hours=hours)
+            stats = {
+                "total_requests": 0,
+                "error_count": 0,
+                "user_messages": [],
+                "gemini_calls": 0,
+                "image_uploads": 0,
+                "procedures_matched": {},
+                "emotions_detected": {},
+                "time_range": f"Last {hours} hours"
+            }
+            
+            # Đọc tất cả log files
+            log_files = self.get_log_files()
+            
+            for log_file in log_files:
+                try:
+                    with open(log_file['full_path'], 'r', encoding='utf-8') as f:
+                        for line in f:
+                            try:
+                                # Parse timestamp từ log line
+                                if ' - ' in line:
+                                    timestamp_str = line.split(' - ')[0]
+                                    log_time = datetime.strptime(timestamp_str, '%Y-%m-%d %H:%M:%S,%f')
+                                    
+                                    if log_time < cutoff_time:
+                                        continue
+                                    
+                                    # Phân tích các loại log
+                                    if "User message:" in line:
+                                        stats["total_requests"] += 1
+                                        msg_part = line.split("User message: ")[1].strip()
+                                        if len(msg_part) > 0:
+                                            stats["user_messages"].append(msg_part)
+                                    
+                                    elif "ERROR" in line:
+                                        stats["error_count"] += 1
+                                    
+                                    elif "Gemini API" in line:
+                                        stats["gemini_calls"] += 1
+                                    
+                                    elif "Image saved:" in line:
+                                        stats["image_uploads"] += 1
+                                    
+                                    elif "procedure_key" in line and ":" in line:
+                                        # Extract procedure key từ log
+                                        parts = line.split("procedure_key")
+                                        if len(parts) > 1:
+                                            proc_match = re.search(r"'([^']+)'", parts[1])
+                                            if proc_match:
+                                                proc_key = proc_match.group(1)
+                                                stats["procedures_matched"][proc_key] = stats["procedures_matched"].get(proc_key, 0) + 1
+                                    
+                                    elif "emotion" in line and ":" in line:
+                                        # Extract emotion từ log
+                                        emotion_match = re.search(r"'emotion': '([^']+)'", line)
+                                        if emotion_match:
+                                            emotion = emotion_match.group(1)
+                                            stats["emotions_detected"][emotion] = stats["emotions_detected"].get(emotion, 0) + 1
+                                            
+                            except ValueError:
+                                continue  # Skip lines with invalid timestamp
+                                
+                except Exception as e:
+                    logger.warning(f"Lỗi đọc file {log_file['filename']}: {e}")
+                    continue
+            
+            return stats
+            
+        except Exception as e:
+            logger.error(f"Lỗi phân tích logs: {e}")
+            return {"error": str(e)}
+    
+    def get_recent_errors(self, hours=24):
+        """Lấy các lỗi gần đây"""
+        try:
+            cutoff_time = datetime.now() - timedelta(hours=hours)
+            errors = []
+            
+            log_files = self.get_log_files()
+            
+            for log_file in log_files:
+                try:
+                    with open(log_file['full_path'], 'r', encoding='utf-8') as f:
+                        for line in f:
+                            if "ERROR" in line:
+                                try:
+                                    timestamp_str = line.split(' - ')[0]
+                                    log_time = datetime.strptime(timestamp_str, '%Y-%m-%d %H:%M:%S,%f')
+                                    
+                                    if log_time >= cutoff_time:
+                                        errors.append({
+                                            "timestamp": log_time.isoformat(),
+                                            "message": line.strip(),
+                                            "file": log_file['filename']
+                                        })
+                                except ValueError:
+                                    continue
+                                    
+                except Exception as e:
+                    logger.warning(f"Lỗi đọc errors từ {log_file['filename']}: {e}")
+                    continue
+            
+            # Sắp xếp theo thời gian (mới nhất trước)
+            errors.sort(key=lambda x: x['timestamp'], reverse=True)
+            
+            return errors[:50]  # Giới hạn 50 errors gần nhất
+            
+        except Exception as e:
+            logger.error(f"Lỗi lấy recent errors: {e}")
+            return []
+
+# Khởi tạo log analyzer
+log_analyzer = LogAnalyzer()
+
+class VectorSearchEngine:
+    """Tìm kiếm semantic với Vector Database"""
+    
+    def __init__(self):
+        self.model = None
+        self.procedure_vectors = {}
+        self.procedure_descriptions = {}
+        
+        # Khởi tạo model nếu có thể
+        if SentenceTransformer:
+            try:
+                self.model = SentenceTransformer('all-MiniLM-L6-v2')
+                self._build_vectors()
+            except Exception as e:
+                logger.warning(f"Không thể tải sentence transformer: {e}")
+    
+    def _build_vectors(self):
+        """Xây dựng vector database từ data.json"""
+        if not self.model:
+            return
+            
+        for key, data in DATA.items():
+            # Tạo mô tả chi tiết cho mỗi thủ tục
+            title = data.get('title', data.get('name', ''))
+            steps_text = ' '.join([step.get('text', '') for step in data.get('steps', [])])
+            note = data.get('note', '')
+            
+            full_description = f"{title} {steps_text} {note}"
+            self.procedure_descriptions[key] = full_description
+            
+            # Tạo vector
+            try:
+                vector = self.model.encode(full_description)
+                self.procedure_vectors[key] = vector
+            except Exception as e:
+                logger.warning(f"Lỗi tạo vector cho {key}: {e}")
+    
+    def find_similar_procedure(self, query, threshold=0.3):
+        """Tìm thủ tục tương đồng với query"""
+        if not self.model or not self.procedure_vectors:
+            return None
+            
+        try:
+            query_vector = self.model.encode(query)
+            
+            similarities = {}
+            for proc_key, proc_vector in self.procedure_vectors.items():
+                # Tính cosine similarity
+                similarity = np.dot(query_vector, proc_vector) / (
+                    np.linalg.norm(query_vector) * np.linalg.norm(proc_vector)
+                )
+                similarities[proc_key] = similarity
+            
+            # Tìm match tốt nhất
+            best_match = max(similarities.items(), key=lambda x: x[1])
+            
+            if best_match[1] > threshold:
+                return {
+                    "procedure_key": best_match[0],
+                    "confidence": best_match[1],
+                    "all_scores": similarities
+                }
+            
+        except Exception as e:
+            logger.error(f"Lỗi vector search: {e}")
+        
+        return None
+
+class SmartProcedureAnalyzer:
+    def __init__(self):
+        self.keyword_mapping = {
+            "thu_tuc_cmnd": {
+                "keywords": ["cmnd", "chứng minh", "nhân dân", "cccd", "căn cước", "công dân", "làm lại", "cấp mới", "đổi"],
+                "synonyms": ["giấy tờ tùy thân", "thẻ căn cước", "chứng minh thư"]
+            },
+            "chuyen_nhuong_dat": {
+                "keywords": ["đất", "sổ đỏ", "chuyển nhượng", "mua bán", "bán đất", "chuyển quyền", "quyền sử dụng"],
+                "synonyms": ["bất động sản", "thửa đất", "lô đất"]
+            },
+            "dang_ky_xe": {
+                "keywords": ["xe", "xe máy", "đăng ký", "biển số", "motor", "mô tô", "scooter"],
+                "synonyms": ["phương tiện", "xe gắn máy", "xe hai bánh"]
+            }
+        }
+        self.chat_history = []
+        
+        # Khởi tạo các analyzer mới
+        self.sentiment_analyzer = SentimentAnalyzer()
+        self.vector_search = VectorSearchEngine()
+    
+    def normalize_text(self, text):
+        text = text.lower().strip()
+        text = re.sub(r'[^\w\s]', ' ', text)
+        text = re.sub(r'\s+', ' ', text)
+        return text
+    
+    def calculate_similarity_score(self, user_text, procedure_key):
+        score = 0
+        mapping = self.keyword_mapping[procedure_key]
+        for keyword in mapping["keywords"]:
+            if keyword in user_text:
+                score += 2
+        for synonym in mapping.get("synonyms", []):
+            if synonym in user_text:
+                score += 1
+        return score
+    
+    def analyze_procedure(self, user_message):
+        """Phân tích thủ tục với hybrid approach: keyword + vector search"""
+        normalized_text = self.normalize_text(user_message)
+        
+        # Method 1: Keyword matching (như cũ)
+        keyword_scores = {k: self.calculate_similarity_score(normalized_text, k) for k in self.keyword_mapping.keys()}
+        best_keyword_match = max(keyword_scores.items(), key=lambda x: x[1])
+        
+        # Method 2: Vector similarity search (mới)
+        vector_result = self.vector_search.find_similar_procedure(user_message)
+        
+        # Combine results
+        if best_keyword_match[1] > 0:
+            # Keyword match tìm được
+            return {
+                "procedure_key": best_keyword_match[0],
+                "method": "keyword",
+                "confidence": best_keyword_match[1] / 10.0  # Normalize
+            }
+        elif vector_result:
+            # Vector search tìm được
+            return {
+                "procedure_key": vector_result["procedure_key"],
+                "method": "vector",
+                "confidence": vector_result["confidence"]
+            }
+        
+        return None
+    
+    def analyze_images(self, image_paths):
+        result = {
+            "has_images": len(image_paths) > 0,
+            "image_count": len(image_paths),
+            "detected_documents": [],
+            "suggestions": []
+        }
+        if len(image_paths) > 0:
+            result["suggestions"].append("Tôi thấy bạn đã gửi hình ảnh. Tôi sẽ phân tích ảnh để hỗ trợ bạn tốt hơn.")
+        return result
+    
+    def get_contextual_response(self, user_message, images=None):
+        # Lưu chat history
+        self.chat_history.append({
+            "timestamp": datetime.now(),
+            "message": user_message,
+            "images": images or [],
+            "type": "user"
+        })
+        
+        # Phân tích cảm xúc
+        emotion_result = self.sentiment_analyzer.analyze_emotion(user_message)
+        
+        # Phân tích ảnh
+        image_analysis = self.analyze_images(images or [])
+        
+        # Phân tích thủ tục
+        procedure_result = self.analyze_procedure(user_message)
+        
+        if procedure_result:
+            procedure_key = procedure_result["procedure_key"]
+            procedure_name = DATA[procedure_key].get('name') or DATA[procedure_key].get('title', 'thủ tục này')
+            
+            # Tạo response với tone phù hợp
+            response_tone = self.sentiment_analyzer.get_response_tone(emotion_result)
+            suggestion = f"{response_tone}Tôi hiểu bạn muốn hỏi về {procedure_name}."
+            
+            response = {
+                "procedure_key": procedure_key,
+                "confidence": "high",
+                "suggestion": suggestion,
+                "image_analysis": image_analysis,
+                "emotion_analysis": emotion_result,
+                "search_method": procedure_result.get("method", "unknown")
+            }
+        else:
+            if image_analysis["has_images"] and not user_message.strip():
+                response = {
+                    "procedure_key": None,
+                    "confidence": "medium",
+                    "suggestion": "Tôi thấy bạn đã gửi hình ảnh. Tôi sẽ phân tích ảnh để hỗ trợ bạn.",
+                    "image_analysis": image_analysis,
+                    "ask_for_clarification": True,
+                    "emotion_analysis": emotion_result
+                }
+            else:
+                response_tone = self.sentiment_analyzer.get_response_tone(emotion_result)
+                response = {
+                    "procedure_key": None, 
+                    "confidence": "low", 
+                    "image_analysis": image_analysis,
+                    "emotion_analysis": emotion_result,
+                    "response_tone": response_tone
+                }
+        return response
+
+# Khởi tạo analyzer
+analyzer = SmartProcedureAnalyzer()
+
+def load_context_data():
+    """Load dữ liệu context từ data.txt nếu có"""
+    try:
+        with open("data.txt", "r", encoding="utf-8") as f:
+            return f.read()
+    except FileNotFoundError:
+        logger.warning("Không tìm thấy file data.txt")
+        return None
+    except Exception as e:
+        logger.error(f"Lỗi đọc data.txt: {e}")
+        return None
+
+@app.route("/")
+def index():
+    return render_template("chatbot.html")
+
+@app.route("/chat", methods=["POST"])
+def chat():
+    try:
+        # Parse request
+        if request.content_type and 'application/json' in request.content_type:
+            msg = request.json.get("message", "")
+            uploaded_images = []
+        else:
+            msg = request.form.get("message", "")
+            uploaded_images = []
+            for key in request.files:
+                if key.startswith('image_'):
+                    file = request.files[key]
+                    if file and file.filename:
+                        saved_path = save_uploaded_image(file)
+                        if saved_path:
+                            uploaded_images.append(saved_path)
+                            logger.info(f"Image saved: {saved_path}")
+        
+        # Enhanced logging
+        logger.info(f"User message: {msg}")
+        logger.info(f"Uploaded images: {uploaded_images}")
+        logger.info(f"Request IP: {request.remote_addr}")
+        logger.info(f"User Agent: {request.headers.get('User-Agent', 'Unknown')}")
+        
+        # Phân tích context
+        analysis_result = analyzer.get_contextual_response(msg, uploaded_images)
+        logger.info(f"Analysis result: {analysis_result}")
+        
+        # Log emotion detection
+        if "emotion_analysis" in analysis_result:
+            emotion_info = analysis_result["emotion_analysis"]
+            logger.info(f"Emotion detected: {emotion_info.get('emotion', 'none')} (confidence: {emotion_info.get('confidence', 0)})")
+        
+        # Case 1: Match với data.json
+        if analysis_result["procedure_key"]:
+            procedure_key = analysis_result["procedure_key"]
+            logger.info(f"Procedure matched: {procedure_key} via {analysis_result.get('search_method', 'unknown')}")
+            
+            procedure = DATA[procedure_key]
+            steps = procedure["steps"]
+            
+            reply_steps = []
+            for i, step in enumerate(steps):
+                reply_steps.append({
+                    "step_number": i + 1,
+                    "text": step["text"],
+                    "image": step.get("image", None)
+                })
+            
+            procedure_name = procedure.get('name') or procedure.get('title', 'thủ tục này')
+            
+            # Thêm thông tin emotion và search method
+            emotion_info = analysis_result.get("emotion_analysis", {})
+            search_method = analysis_result.get("search_method", "keyword")
+            
+            if uploaded_images:
+                reply_steps.insert(0, {
+                    "step_number": 0,
+                    "text": f"Tôi đã nhận được {len(uploaded_images)} hình ảnh từ bạn. Dưới đây là hướng dẫn về {procedure_name}:",
+                    "image": None
+                })
+            
+            return jsonify({
+                "steps": reply_steps,
+                "procedure_name": procedure.get("title", procedure.get("name", "")),
+                "confidence": analysis_result["confidence"],
+                "suggestion": analysis_result.get("suggestion", ""),
+                "note": procedure.get("note", ""),
+                "uploaded_images": uploaded_images,
+                "image_analysis": analysis_result.get("image_analysis", {}),
+                "emotion_analysis": emotion_info,
+                "search_method": search_method
+            })
+        
+        # Case 2: Có ảnh → Dùng Gemini Vision
+        elif uploaded_images:
+            logger.info(f"Processing image analysis for {len(uploaded_images)} images")
+            
+            emotion_info = analysis_result.get("emotion_analysis", {})
+            response_tone = analysis_result.get("response_tone", "")
+            
+            image_prompt = f"{response_tone}Hãy phân tích ảnh này và trả lời câu hỏi: {msg}. Nếu ảnh là giấy tờ hành chính, hãy cho biết loại giấy tờ và hướng dẫn thủ tục liên quan."
+            
+            gemini_reply = ask_gemini(image_prompt, uploaded_images[0])
+            logger.info("Gemini vision analysis completed")
+            
+            return jsonify({
+                "reply": gemini_reply,
+                "type": "image_analysis",
+                "uploaded_images": uploaded_images,
+                "emotion_analysis": emotion_info,
+                "confidence": "ai_vision"
+            })
+        
+        # Case 3: Text thường → Dùng Gemini + data.txt
+        else:
+            logger.info("Using Gemini fallback with context data")
+            
+            emotion_info = analysis_result.get("emotion_analysis", {})
+            response_tone = analysis_result.get("response_tone", "")
+            
+            # Load context data
+            context_data = load_context_data()
+            enhanced_prompt = f"{response_tone}{msg}"
+            
+            gemini_reply = ask_gemini(enhanced_prompt, context_data=context_data)
+            logger.info("Gemini text analysis completed")
+            
+            return jsonify({
+                "reply": gemini_reply,
+                "type": "ai_fallback",
+                "emotion_analysis": emotion_info,
+                "confidence": "ai_text"
+            })
+    
+    except Exception as e:
+        logger.error(f"Error in chat endpoint: {str(e)}")
+        return jsonify({"reply": "Xin lỗi, đã có lỗi xảy ra. Vui lòng thử lại!"})
+
+@app.route("/feedback", methods=["POST"])
+def feedback():
+    try:
+        feedback_data = request.json
+        user_message = feedback_data.get("message", "")
+        correct_procedure = feedback_data.get("correct_procedure", "")
+        rating = feedback_data.get("rating", 0)
+        
+        # Enhanced feedback logging
+        logger.info(f"Feedback received - Message: {user_message}")
+        logger.info(f"Feedback - Correct procedure: {correct_procedure}, Rating: {rating}")
+        logger.info(f"Feedback IP: {request.remote_addr}")
+        
+        return jsonify({"status": "success", "message": "Cảm ơn bạn đã góp ý!"})
+    except Exception as e:
+        logger.error(f"Feedback error: {str(e)}")
+        return jsonify({"status": "error", "message": "Không thể ghi nhận feedback"})
+
+@app.route("/api/procedures")
+def get_all_procedures():
+    procedures = []
+    for key, data in DATA.items():
+        procedure_name = data.get('name') or data.get('title', key)
+        procedures.append({
+            "key": key,
+            "name": procedure_name,
+            "step_count": len(data.get("steps", []))
+        })
+    return jsonify({"procedures": procedures})
+
+@app.route("/api/logs")
+def get_log_files():
+    """API để lấy danh sách file logs"""
+    try:
+        files = log_analyzer.get_log_files()
+        return jsonify({
+            "status": "success",
+            "log_files": files,
+            "count": len(files)
+        })
+    except Exception as e:
+        logger.error(f"Error getting log files: {str(e)}")
+        return jsonify({"status": "error", "message": str(e)})
+
+@app.route("/api/logs/<filename>")
+def get_log_content(filename):
+    """API để đọc nội dung file log cụ thể"""
+    try:
+        lines = request.args.get('lines', 100, type=int)
+        content = log_analyzer.read_log_file(filename, lines)
+        
+        if "error" in content:
+            return jsonify({"status": "error", "message": content["error"]}), 404
+        
+        return jsonify({
+            "status": "success",
+            "data": content
+        })
+    except Exception as e:
+        logger.error(f"Error reading log file {filename}: {str(e)}")
+        return jsonify({"status": "error", "message": str(e)})
+
+@app.route("/api/logs/analyze")
+def analyze_logs():
+    """API để phân tích logs"""
+    try:
+        hours = request.args.get('hours', 24, type=int)
+        stats = log_analyzer.analyze_logs(hours)
+        
+        if "error" in stats:
+            return jsonify({"status": "error", "message": stats["error"]})
+        
+        return jsonify({
+            "status": "success",
+            "analysis": stats
+        })
+    except Exception as e:
+        logger.error(f"Error analyzing logs: {str(e)}")
+        return jsonify({"status": "error", "message": str(e)})
+
+@app.route("/api/logs/errors")
+def get_recent_errors():
+    """API để lấy các lỗi gần đây"""
+    try:
+        hours = request.args.get('hours', 24, type=int)
+        errors = log_analyzer.get_recent_errors(hours)
+        
+        return jsonify({
+            "status": "success",
+            "errors": errors,
+            "count": len(errors)
+        })
+    except Exception as e:
+        logger.error(f"Error getting recent errors: {str(e)}")
+        return jsonify({"status": "error", "message": str(e)})
+
+@app.route("/logs")
+def logs_dashboard():
+    """Trang dashboard để xem logs (tùy chọn)"""
+    return render_template("logs.html")
+
+@app.route("/health")
+def health_check():
+    return jsonify({
+        "status": "healthy",
+        "timestamp": datetime.now().isoformat(),
+        "procedures_loaded": len(DATA),
+        "upload_folder": UPLOAD_FOLDER,
+        "max_file_size": MAX_CONTENT_LENGTH,
+        "log_folder": LOG_FOLDER,
+        "features": {
+            "sentiment_analysis": True,
+            "vector_search": analyzer.vector_search.model is not None,
+            "image_processing": True,
+            "context_aware": True,
+            "log_analysis": True
+        }
+    })
+
+@app.errorhandler(413)
+def too_large(e):
+    return jsonify({"reply": "File quá lớn! Vui lòng chọn ảnh nhỏ hơn 16MB.", "error": "file_too_large"}), 413
+
+@app.errorhandler(400)
+def bad_request(e):
+    return jsonify({"reply": "Yêu cầu không hợp lệ. Vui lòng thử lại!", "error": "bad_request"}), 400
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5000)

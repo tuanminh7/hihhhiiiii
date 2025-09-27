@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đà Nẵng AI - Smart Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f1419 0%, #1a1a2e 50%, #16213e 100%);
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: 60px;
+    }
+
+    .menu-button {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1001;
+    }
+
+    .menu-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .menu-icon {
+      width: 16px;
+      height: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-icon span {
+      height: 2px;
+      background: white;
+      border-radius: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .menu-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .procedures-menu {
+      position: fixed;
+      top: 70px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      min-width: 400px;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .procedures-menu.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-header {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+      border-radius: 16px 16px 0 0;
+    }
+
+    .menu-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .menu-subtitle {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .procedures-list {
+      padding: 12px;
+    }
+
+    .procedure-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 8px;
+      border: 1px solid transparent;
+    }
+
+    .procedure-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(102, 126, 234, 0.3);
+      transform: translateX(4px);
+    }
+
+    .procedure-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .procedure-number {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .procedure-content {
+      flex: 1;
+    }
+
+    .procedure-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffffff;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .procedure-description {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.3;
+    }
+
+    .ai-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #a0c4ff;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      display: flex;
+      margin-bottom: 24px;
+      align-items: flex-start;
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin: 0 12px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .message-wrapper {
+      max-width: 75%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message-content {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 14px 18px;
+      border-radius: 18px;
+      word-wrap: break-word;
+      line-height: 1.6;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: pre-line;
+    }
+
+    .message.user .message-content {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .message.bot .message-content {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .procedure-suggestions {
+      margin-top: 16px;
+    }
+
+    .suggestions-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #a0c4ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .suggestion-cards {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    .suggestion-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .suggestion-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+    }
+
+    .suggestion-card.selected {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3));
+      border-color: #667eea;
+    }
+
+    .suggestion-header {
+      display: flex;
+      justify-content: between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .suggestion-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .confidence-badge {
+      background: rgba(74, 222, 128, 0.2);
+      color: #4ade80;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .suggestion-description {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .suggestion-reason {
+      font-size: 11px;
+      color: #a0c4ff;
+      font-style: italic;
+    }
+
+    .select-button {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 11px;
+      color: white;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+    }
+
+    .suggestion-card:hover .select-button {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .message-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .sentiment-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      font-size: 10px;
+    }
+
+    .confidence-score {
+      padding: 2px 8px;
+      background: rgba(74, 222, 128, 0.2);
+      border-radius: 12px;
+      color: #4ade80;
+      font-size: 10px;
+    }
+
+    .ai-insights {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .suggestions {
+      margin-top: 8px;
+    }
+
+    .suggestion-item {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 8px;
+      border-radius: 12px;
+      margin: 2px 4px 2px 0;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .suggestion-item:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .message-image {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .feedback-section {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .feedback-btn {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .feedback-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .feedback-btn.active {
+      background: #4ade80;
+      color: white;
+      border-color: #4ade80;
+    }
+
+    .input-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 20px;
+    }
+
+    .input-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .file-input-label {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-right: 12px;
+      color: #ffffff;
+      font-size: 18px;
+      transition: all 0.2s;
+    }
+
+    .file-input-label:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .message-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 16px;
+      resize: none;
+      max-height: 120px;
+      min-height: 24px;
+      padding: 8px 0;
+      line-height: 1.5;
+    }
+
+    .message-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .send-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: white;
+      margin-left: 12px;
+      transition: all 0.2s;
+    }
+
+    .send-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .send-button:disabled {
+      background: rgba(255, 255, 255, 0.2);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .image-preview {
+      position: relative;
+      display: inline-block;
+      margin: 8px 8px 0 0;
+    }
+
+    .image-preview img {
+      max-width: 200px;
+      max-height: 150px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .remove-image {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      border: none;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      color: white;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      margin: 8px 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      margin: 0 2px;
+      animation: typing 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+      }
+      30% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .preview-container {
+      padding: 0 20px 8px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .step-indicator {
+      background: rgba(102, 126, 234, 0.2);
+      color: #a0c4ff;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .quick-action {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-action:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .scroll-to-bottom {
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      background: rgba(102, 126, 234, 0.9);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      color: white;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+
+    .scroll-to-bottom.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-to-bottom:hover {
+      background: rgba(102, 126, 234, 1);
+      transform: scale(1.1);
+    }
+
+    /* Thêm indicator khi user không ở cuối */
+    .new-message-indicator {
+      position: fixed;
+      bottom: 150px;
+      right: 20px;
+      background: rgba(74, 222, 128, 0.9);
+      border: none;
+      border-radius: 20px;
+      padding: 8px 16px;
+      color: white;
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(74, 222, 128, 0.3);
+    }
+
+    .new-message-indicator.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .new-message-indicator:hover {
+      background: rgba(74, 222, 128, 1);
+      transform: scale(1.05);
+    }
+
+    .selecting-procedure {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .loading-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+    }
+
+    .loading-spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 768px) {
+      .chat-container {
+        padding: 12px;
+      }
+
+      .message-wrapper {
+        max-width: 85%;
+      }
+
+      .input-container {
+        padding: 16px 12px;
+      }
+
+      .header {
+        padding: 12px 16px;
+      }
+
+      .header h1 {
+        margin-left: 50px;
+        font-size: 16px;
+      }
+
+      .procedures-menu {
+        left: 16px;
+        right: 16px;
+        min-width: auto;
+        max-width: none;
+      }
+
+      .suggestion-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <button class="menu-button" id="menuButton">
+      <div class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      Thủ tục
+    </button>
+
+    <h1>
+      <span style="font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.7);"></span>
+    </h1>
+    <div class="ai-status">
+      <div class="status-dot"></div>
+      <span>Đà Nẵng AI</span>
+    </div>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <div class="procedures-menu" id="proceduresMenu">
+    <div class="menu-header">
+      <div class="menu-title">Danh sách thủ tục</div>
+      <div class="menu-subtitle">Chọn thủ tục cần tư vấn</div>
+    </div>
+    <div class="procedures-list" id="proceduresList">
+    </div>
+  </div>
+
+  <div class="chat-container" id="chatContainer">
+    <div class="message bot">
+      <div class="avatar">
+        <img src="/static/images/anh1.png" alt="Bot" onerror="this.style.display='none'; this.parentNode.innerHTML='AI';">
+      </div>
+      <div class="message-wrapper">
+        <div class="message-content">
+          Xin chào! Tôi là trợ lý AI thông minh của Đà Nẵng. Tôi có thể:
+          <br>• Phân tích ngữ nghĩa câu hỏi của bạn
+          <br>• Nhận diện cảm xúc và điều chỉnh phong cách trả lời
+          <br>• Phân tích ảnh giấy tờ hành chính
+          <br>• Gợi ý thủ tục phù hợp nhất
+          <br><br>Hãy hỏi tôi về bất kỳ thủ tục hành chính nào hoặc nhấn nút "Thủ tục" để xem danh sách!
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-container" id="previewContainer"></div>
+
+  <div class="input-container">
+    <div class="input-wrapper">
+      <label class="file-input-label" for="fileInput" title="Tải ảnh lên">
+        +
+        <input type="file" id="fileInput" class="file-input" accept="image/*" multiple>
+      </label>
+      <textarea 
+        id="messageInput" 
+        class="message-input" 
+        placeholder="Hỏi tôi về thủ tục hành chính..."
+        rows="1"
+      ></textarea>
+      <button id="sendButton" class="send-button" title="Gửi tin nhắn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <button class="scroll-to-bottom" id="scrollToBottom" title="Xuống cuối">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/>
+    </svg>
+  </button>
+
+  <button class="new-message-indicator" id="newMessageIndicator" title="Có tin nhắn mới">
+    Tin nhắn mới ↓
+  </button>
+
+  <script>
+    let selectedImages = [];
+    let messageCount = 0;
+    let currentSuggestions = null;
+    let originalMessage = null;
+    let proceduresData = [];
+    let userScrolledUp = false; // Track if user has scrolled up
+    let lastScrollTop = 0;
+
+    const chatContainer = document.getElementById('chatContainer');
+    const messageInput = document.getElementById('messageInput');
+    const sendButton = document.getElementById('sendButton');
+    const fileInput = document.getElementById('fileInput');
+    const previewContainer = document.getElementById('previewContainer');
+    const scrollToBottomBtn = document.getElementById('scrollToBottom');
+    const newMessageIndicator = document.getElementById('newMessageIndicator');
+    const menuButton = document.getElementById('menuButton');
+    const proceduresMenu = document.getElementById('proceduresMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const proceduresList = document.getElementById('proceduresList');
+
+    // Kiểm tra xem user có đang ở cuối chat không
+    function isUserAtBottom() {
+      const threshold = 100; // 100px từ cuối
+      return chatContainer.scrollTop + chatContainer.clientHeight >= chatContainer.scrollHeight - threshold;
+    }
+
+    // Cập nhật trạng thái cuộn của user
+    function updateScrollState() {
+      const currentScrollTop = chatContainer.scrollTop;
+      const isAtBottom = isUserAtBottom();
+      
+      // Nếu user cuộn lên thì đánh dấu là đã scroll up
+      if (currentScrollTop < lastScrollTop && !isAtBottom) {
+        userScrolledUp = true;
+      } else if (isAtBottom) {
+        userScrolledUp = false;
+        newMessageIndicator.classList.remove('show');
+      }
+      
+      lastScrollTop = currentScrollTop;
+      
+      // Hiển thị/ẩn nút scroll to bottom
+      if (isAtBottom) {
+        scrollToBottomBtn.classList.remove('show');
+      } else if (messageCount > 3) {
+        scrollToBottomBtn.classList.add('show');
+      }
+    }
+
+    // Cuộn xuống cuối (chỉ khi user chưa scroll up)
+    function scrollToBottomIfNeeded() {
+      if (!userScrolledUp) {
+        chatContainer.scrollTo({
+          top: chatContainer.scrollHeight,
+          behavior: 'smooth'
+        });
+      } else {
+        // Hiển thị indicator có tin nhắn mới
+        newMessageIndicator.classList.add('show');
+      }
+    }
+
+    // Event listener cho scroll
+    chatContainer.addEventListener('scroll', updateScrollState);
+
+    // Click vào nút scroll to bottom
+    scrollToBottomBtn.addEventListener('click', function() {
+      userScrolledUp = false;
+      scrollToBottomIfNeeded();
+    });
+
+    // Click vào indicator tin nhắn mới
+    newMessageIndicator.addEventListener('click', function() {
+      userScrolledUp = false;
+      scrollToBottomIfNeeded();
+      newMessageIndicator.classList.remove('show');
+    });
+
+    // Load procedures data
+    async function loadProceduresData() {
+      try {
+        console.log('Loading procedures data...');
+        
+        const response = await fetch('/get_procedures');
+        if (!response.ok) {
+          throw new Error('Failed to fetch procedures');
+        }
+        
+        const data = await response.json();
+        
+        if (data.status === 'success') {
+          proceduresData = data.procedures;
+          renderProceduresList();
+          console.log('Procedures loaded from API:', proceduresData.length);
+        } else {
+          throw new Error(data.message || 'Failed to load procedures');
+        }
+      } catch (error) {
+        console.error('Error loading procedures from API:', error);
+        console.log('Loading fallback static data...');
+        loadStaticProcedures();
+      }
+    }
+
+    function loadStaticProcedures() {
+      proceduresData = [
+        {
+          "index": 0,
+          "title": "Đăng ký, cấp Giấy chứng nhận lần đầu (Làm sổ lần đầu)",
+          "description": "Thủ tục này áp dụng khi thửa đất, tài sản gắn liền với đất chưa từng được cấp Giấy chứng nhận quyền sử dụng đất."
+        },
+        {
+          "index": 1,
+          "title": "Cấp đổi Giấy chứng nhận cho người đã có sổ cũ",
+          "description": "Thủ tục cấp đổi áp dụng khi người dân vẫn còn sổ cũ nhưng muốn đổi sang sổ mới."
+        },
+        {
+          "index": 2,
+          "title": "Đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất",
+          "description": "Thủ tục đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất."
+        },
+        {
+          "index": 3,
+          "title": "Đăng ký thay đổi biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất",
+          "description": "Thủ tục đăng ký thay đổi biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất."
+        },
+        {
+          "index": 4,
+          "title": "Xóa đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất",
+          "description": "Thủ tục xóa đăng ký biện pháp bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất."
+        },
+        {
+          "index": 5,
+          "title": "Thủ tục cấp Giấy xác nhận tình trạng hôn nhân",
+          "description": "Thủ tục cấp Giấy xác nhận tình trạng hôn nhân cho công dân có nhu cầu."
+        }
+      ];
+
+      renderProceduresList();
+      console.log('Static procedures loaded:', proceduresData.length);
+    }
+
+    function renderProceduresList() {
+      if (!proceduresList) return;
+      
+      proceduresList.innerHTML = '';
+      
+      proceduresData.forEach((procedure, index) => {
+        const procedureItem = document.createElement('div');
+        procedureItem.className = 'procedure-item';
+        procedureItem.onclick = () => selectProcedureFromMenu(procedure.index !== undefined ? procedure.index : index);
+        
+        procedureItem.innerHTML = `
+          <div class="procedure-number">${index + 1}</div>
+          <div class="procedure-content">
+            <div class="procedure-title">${procedure.title}</div>
+            <div class="procedure-description">${procedure.description}</div>
+          </div>
+        `;
+        
+        proceduresList.appendChild(procedureItem);
+      });
+    }
+
+    async function selectProcedureFromMenu(procedureIndex) {
+      try {
+        console.log('Selecting procedure from menu:', procedureIndex);
+        
+        toggleMenu(false);
+        
+        const procedure = proceduresData.find(p => (p.index !== undefined ? p.index : proceduresData.indexOf(p)) === procedureIndex);
+        if (procedure) {
+          addMessage(`Tôi muốn xem chi tiết thủ tục: ${procedure.title}`, true);
+        }
+        showTypingIndicator();
+        const response = await fetch('/select_procedure', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            procedure_index: procedureIndex,
+            original_message: `Tôi muốn xem chi tiết thủ tục: ${procedure ? procedure.title : `Thủ tục ${procedureIndex + 1}`}`
+          })
+        });
+
+        const data = await response.json();
+        hideTypingIndicator();
+
+        if (data.steps) {
+          data.steps.forEach((step, index) => {
+            let stepImages = [];
+            if (step.image) {
+              stepImages = [step.image]; 
+            }
+            
+            let stepContent = step.text;
+            if (index === 0 && step.step_number === 0) {
+              addMessage(stepContent, false, stepImages, {
+                sentiment: data.sentiment,
+                confidence: data.confidence,
+                source: data.source
+              });
+            } else {
+              if (step.step_number && step.step_number > 0) {
+                stepContent = `<div class="step-indicator">Bước ${step.step_number}</div>${step.text}`;
+              }
+              addMessage(stepContent, false, stepImages, { no_feedback: true });
+            }
+          });
+        } else if (data.error) {
+          addMessage(`Lỗi: ${data.error}`, false, [], { confidence: 'low' });
+        } else {
+          const procedure = proceduresData.find(p => (p.index !== undefined ? p.index : proceduresData.indexOf(p)) === procedureIndex);
+          if (procedure) {
+            addMessage(`**${procedure.title}**\n\n${procedure.description}\n\nĐể xem hướng dẫn chi tiết từng bước, vui lòng liên hệ cơ quan thực hiện hoặc truy cập Cổng Dịch vụ công Quốc gia.`, false, [], {
+              confidence: 'medium',
+              source: 'menu_selection'
+            });
+          }
+        }
+
+      } catch (error) {
+        hideTypingIndicator();
+        addMessage('Đã xảy ra lỗi khi tải thủ tục. Vui lòng thử lại.', false, [], { confidence: 'low' });
+        console.error('Procedure selection error:', error);
+      }
+    }
+
+    function toggleMenu(forceState = null) {
+      const isVisible = forceState !== null ? forceState : !proceduresMenu.classList.contains('show');
+      
+      console.log('Toggle menu:', isVisible);
+      
+      if (isVisible) {
+        proceduresMenu.classList.add('show');
+        menuOverlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      } else {
+        proceduresMenu.classList.remove('show');
+        menuOverlay.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    function initializeApp() {
+      console.log('Initializing app...');
+      
+      if (menuButton) {
+        menuButton.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          console.log('Menu button clicked');
+          toggleMenu();
+        });
+        console.log('Menu button listener attached');
+      } else {
+        console.error('Menu button not found');
+      }
+      
+      if (menuOverlay) {
+        menuOverlay.addEventListener('click', function() {
+          console.log('Overlay clicked');
+          toggleMenu(false);
+        });
+      }
+      
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          console.log('Escape pressed');
+          toggleMenu(false);
+        }
+      });
+
+      loadProceduresData();
+      
+      if (messageInput) {
+        messageInput.focus();
+      }
+      
+      console.log('App initialized');
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeApp);
+    } else {
+      initializeApp();
+    }
+    
+    messageInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = this.scrollHeight + 'px';
+    });
+    
+    messageInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+    
+    fileInput.addEventListener('change', function(e) {
+      const files = Array.from(e.target.files);
+      files.forEach(file => {
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            selectedImages.push({
+              file: file,
+              dataUrl: e.target.result
+            });
+            updatePreview();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+      fileInput.value = '';
+    });
+
+    function updatePreview() {
+      previewContainer.innerHTML = '';
+      selectedImages.forEach((img, index) => {
+        const preview = document.createElement('div');
+        preview.className = 'image-preview';
+        preview.innerHTML = `
+          <img src="${img.dataUrl}" alt="Preview">
+          <button class="remove-image" onclick="removeImage(${index})">×</button>
+        `;
+        previewContainer.appendChild(preview);
+      });
+    }
+
+    function removeImage(index) {
+      selectedImages.splice(index, 1);
+      updatePreview();
+    }
+
+    function getSentimentEmoji(sentiment) {
+      const emojis = {
+        urgent: '⚡',
+        frustrated: '😤',
+        confused: '🤔',
+        worried: '😟',
+        satisfied: '😊',
+        neutral: '💭'
+      };
+      return emojis[sentiment] || '💭';
+    }
+
+    function getConfidenceColor(confidence) {
+      if (confidence === 'high') return '#4ade80';
+      if (confidence === 'medium') return '#fbbf24';
+      return '#ef4444';
+    }
+
+    function getConfidenceColorByScore(score) {
+      if (score >= 80) return '#4ade80';
+      if (score >= 60) return '#fbbf24';
+      return '#ef4444';
+    }
+
+    function createProcedureSuggestions(suggestions, message) {
+      const suggestionsHtml = `
+        <div class="procedure-suggestions">
+          <div class="suggestions-title">
+            Tôi tìm thấy ${suggestions.length} thủ tục phù hợp. Vui lòng chọn thủ tục cụ thể:
+          </div>
+          <div class="suggestion-cards">
+            ${suggestions.map((suggestion, index) => `
+              <div class="suggestion-card" data-index="${suggestion.procedure_index}" onclick="selectProcedure(${suggestion.procedure_index}, '${message.replace(/'/g, "\\'")}')">
+                <div class="suggestion-header">
+                  <div class="suggestion-title">${suggestion.title}</div>
+                  <div class="confidence-badge" style="background: ${getConfidenceColorByScore(suggestion.confidence)}20; color: ${getConfidenceColorByScore(suggestion.confidence)}">
+                    ${suggestion.confidence}%
+                  </div>
+                </div>
+                <div class="suggestion-description">${suggestion.description}</div>
+                ${suggestion.match_reason ? `<div class="suggestion-reason">Lý do: ${suggestion.match_reason}</div>` : ''}
+                <button class="select-button">Chọn thủ tục này</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      return suggestionsHtml;
+    }
+
+    async function selectProcedure(procedureIndex, originalMessage) {
+      try {
+        const selectedCard = document.querySelector(`[data-index="${procedureIndex}"]`);
+        if (selectedCard) {
+          selectedCard.classList.add('selecting-procedure');
+          selectedCard.innerHTML += '<div class="loading-overlay"><div class="loading-spinner"></div></div>';
+        }
+
+        showTypingIndicator();
+
+        const response = await fetch('/select_procedure', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            procedure_index: procedureIndex,
+            original_message: originalMessage
+          })
+        });
+
+        const data = await response.json();
+        hideTypingIndicator();
+
+        if (data.steps) {
+          data.steps.forEach((step, index) => {
+            let stepImages = [];
+            if (step.image) {
+              stepImages = [step.image]; 
+            }
+            
+            let stepContent = step.text;
+            if (index === 0 && step.step_number === 0) {
+              addMessage(stepContent, false, stepImages, {
+                sentiment: data.sentiment,
+                confidence: data.confidence,
+                source: data.source
+              });
+            } else {
+              if (step.step_number && step.step_number > 0) {
+                stepContent = `<div class="step-indicator">Bước ${step.step_number}</div>${step.text}`;
+              }
+              addMessage(stepContent, false, stepImages, { no_feedback: true });
+            }
+          });
+        } else if (data.error) {
+          addMessage(`Lỗi: ${data.error}`, false, [], { confidence: 'low' });
+        }
+
+      } catch (error) {
+        hideTypingIndicator();
+        addMessage('Đã xảy ra lỗi khi chọn thủ tục. Vui lòng thử lại.', false, [], { confidence: 'low' });
+        console.error('Selection error:', error);
+      }
+    }
+
+    function addMessage(content, isUser = false, images = [], metadata = {}) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+      
+      const avatarSrc = isUser ? '/static/images/anh2.png' : '/static/images/anh1.png';
+      const avatarAlt = isUser ? 'User' : 'Bot';
+      const avatarFallback = isUser ? 'U' : 'AI';
+      
+      let imagesHtml = '';
+      if (images && images.length > 0) {
+        imagesHtml = images.map(img => 
+          `<img src="${img}" alt="Hình ảnh" class="message-image" onerror="this.style.display='none'">`
+        ).join('');
+      }
+
+      let metaHtml = '';
+      let feedbackHtml = '';
+      let insightsHtml = '';
+
+      if (!isUser && metadata) {
+        if (metadata.sentiment || metadata.confidence) {
+          const sentiment = metadata.sentiment?.dominant_sentiment || 'neutral';
+          const confidence = metadata.confidence || 'medium';
+          
+          metaHtml = `
+            <div class="message-meta">
+              <div class="sentiment-indicator">
+                ${getSentimentEmoji(sentiment)} ${sentiment}
+              </div>
+              <div class="confidence-score" style="background-color: ${getConfidenceColor(confidence)}20; color: ${getConfidenceColor(confidence)}">
+                ${confidence} confidence
+              </div>
+            </div>
+          `;
+        }
+        
+        if (metadata.search_results && metadata.search_results.length > 0) {
+          const topResults = metadata.search_results.slice(0, 3);
+          const suggestionsHtml = topResults.map(result => 
+            `<span class="suggestion-item" onclick="sendQuickMessage('${result.text_preview?.substring(0, 50) || 'Thủ tục tương tự'}...')" title="Similarity: ${(result.similarity * 100).toFixed(1)}%">
+               Thủ tục tương tự (${(result.similarity * 100).toFixed(0)}%)
+            </span>`
+          ).join('');
+
+          if (suggestionsHtml) {
+            insightsHtml = `
+              <div class="ai-insights">
+                <div style="font-weight: 600; margin-bottom: 8px;">AI Insights:</div>
+                <div class="suggestions">${suggestionsHtml}</div>
+              </div>
+            `;
+          }
+        }
+        
+        if (!metadata.no_feedback) {
+          feedbackHtml = `
+            <div class="feedback-section">
+              <button class="feedback-btn" onclick="provideFeedback(this, 'helpful', '${content.replace(/'/g, "\\'")}')">Hữu ích</button>
+              <button class="feedback-btn" onclick="provideFeedback(this, 'not_helpful', '${content.replace(/'/g, "\\'")}')">Chưa đúng</button>
+            </div>
+          `;
+        }
+      }
+      
+      messageDiv.innerHTML = `
+        <div class="avatar">
+          <img src="${avatarSrc}" alt="${avatarAlt}" onerror="this.style.display='none'; this.parentNode.innerHTML='${avatarFallback}';">
+        </div>
+        <div class="message-wrapper">
+          <div class="message-content">
+            ${content}
+            ${imagesHtml}
+          </div>
+          ${metaHtml}
+          ${insightsHtml}
+          ${feedbackHtml}
+        </div>
+      `;
+      
+      chatContainer.appendChild(messageDiv);
+      messageCount++;
+      
+      // Chỉ auto scroll nếu user chưa scroll up
+      setTimeout(() => {
+        scrollToBottomIfNeeded();
+      }, 100);
+    }
+
+    function provideFeedback(button, type, message) {
+      button.classList.add('active');
+      const siblings = button.parentElement.querySelectorAll('.feedback-btn');
+      siblings.forEach(btn => {
+        if (btn !== button) btn.style.opacity = '0.5';
+      });
+      
+      fetch('/feedback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: message,
+          feedback_type: type,
+          timestamp: new Date().toISOString()
+        })
+      }).catch(error => console.error('Feedback error:', error));
+    }
+
+    function sendQuickMessage(message) {
+      messageInput.value = message;
+      sendMessage();
+    }
+
+    function showTypingIndicator() {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message bot';
+      typingDiv.id = 'typingIndicator';
+      typingDiv.innerHTML = `
+        <div class="avatar">
+          <img src="/static/images/anh1.png" alt="Bot" onerror="this.style.display='none'; this.parentNode.innerHTML='AI';">
+        </div>
+        <div class="message-wrapper">
+          <div class="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+        </div>
+      `;
+      chatContainer.appendChild(typingDiv);
+      scrollToBottomIfNeeded();
+    }
+
+    function hideTypingIndicator() {
+      const typingIndicator = document.getElementById('typingIndicator');
+      if (typingIndicator) {
+        typingIndicator.remove();
+      }
+    }
+
+    async function sendMessage() {
+      const message = messageInput.value.trim();
+      if (!message && selectedImages.length === 0) return;
+
+      sendButton.disabled = true;
+
+      const userImages = selectedImages.map(img => img.dataUrl);
+      if (message || userImages.length > 0) {
+        addMessage(message, true, userImages);
+      }
+      
+      messageInput.value = '';
+      messageInput.style.height = 'auto';
+      const imagesToSend = [...selectedImages];
+      selectedImages = [];
+      updatePreview();
+
+      showTypingIndicator();
+
+      try {
+        const formData = new FormData();
+        formData.append('message', message);
+        
+        imagesToSend.forEach((img, index) => {
+          formData.append(`image_${index}`, img.file);
+        });
+
+        const response = await fetch('/chat', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+        hideTypingIndicator();
+
+        if (data.multiple_procedures) {
+          const suggestionsContent = createProcedureSuggestions(data.suggestions, message);
+          addMessage(data.message + suggestionsContent, false, [], {
+            sentiment: data.sentiment,
+            confidence: 'high',
+            no_feedback: true
+          });
+        } else if (data.steps) {
+          data.steps.forEach((step, index) => {
+            let stepImages = [];
+            if (step.image) {
+              stepImages = [step.image]; 
+            }
+            
+            let stepContent = step.text;
+            if (index === 0 && step.step_number === 0) {
+              addMessage(stepContent, false, stepImages, {
+                sentiment: data.sentiment,
+                confidence: data.confidence,
+                search_results: data.search_results,
+                ai_analysis: data.ai_analysis
+              });
+            } else {
+              if (step.step_number && step.step_number > 0) {
+                stepContent = `<div class="step-indicator">Bước ${step.step_number}</div>${step.text}`;
+              }
+              addMessage(stepContent, false, stepImages, { no_feedback: true });
+            }
+          });
+        } else if (data.reply) {
+          let replyImages = [];
+          if (data.image) {
+            replyImages = [data.image];  
+          }
+          
+          addMessage(data.reply, false, replyImages, {
+            sentiment: data.sentiment,
+            confidence: data.confidence,
+            search_results: data.search_results,
+            ai_analysis: data.ai_analysis
+          });
+        } else {
+          addMessage('Xin lỗi, tôi không thể xử lý yêu cầu của bạn lúc này.', false, [], {
+            confidence: 'low'
+          });
+        }
+
+      } catch (error) {
+        hideTypingIndicator();
+        addMessage('Đã xảy ra lỗi khi gửi tin nhắn. Vui lòng thử lại.', false, [], {
+          confidence: 'low'
+        });
+        console.error('Error:', error);
+      } finally {
+        sendButton.disabled = false;
+      }
+    }
+
+    sendButton.addEventListener('click', sendMessage);
+    
+    function updateSendButtonState() {
+      const hasText = messageInput.value.trim().length > 0;
+      const hasImages = selectedImages.length > 0;
+      sendButton.disabled = !hasText && !hasImages;
+    }
+
+    messageInput.addEventListener('input', updateSendButtonState);
+    updateSendButtonState();
+    
+    setTimeout(() => {
+      if (messageCount === 1) { 
+        addMessage('Bạn có thể bắt đầu bằng cách hỏi về bất kỳ thủ tục nào, ví dụ: "Tôi muốn làm giấy khai sinh" hoặc tải lên ảnh giấy tờ để tôi phân tích!', false, [], {
+          sentiment: { dominant_sentiment: 'helpful', confidence: 0.9 },
+          confidence: 'high',
+          no_feedback: true
+        });
+      }
+    }, 2000);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch(e.key) {
+          case 'Enter':
+            e.preventDefault();
+            sendMessage();
+            break;
+          case 'u':
+            e.preventDefault();
+            fileInput.click();
+            break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
